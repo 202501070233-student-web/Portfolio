@@ -1,3 +1,4 @@
+
 /* ==========================================================================
    js/main.js
    Core Application Controller: Toast UI, Sharingan Mode, ANBU Terminal,
@@ -63,17 +64,57 @@ function toggleMobileMenu() {
   if (menu) menu.classList.toggle('hidden');
 }
 
+// Chidori Voice Recording
+// Required file: assets/chidori-voice.mp3
+
+let chidoriVoiceAudio = null;
+
+function playChidoriVoice() {
+  if (!chidoriVoiceAudio) {
+    chidoriVoiceAudio = new Audio('assets/chidori-voice.mp3');
+    chidoriVoiceAudio.preload = 'auto';
+  }
+
+  // Restart recording every time Chidori Mode is selected
+  chidoriVoiceAudio.pause();
+  chidoriVoiceAudio.currentTime = 0;
+
+  const playPromise = chidoriVoiceAudio.play();
+
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch((error) => {
+      console.error('Could not play Chidori voice:', error);
+      showToast(
+        'Chidori Voice Unavailable',
+        'Check that assets/chidori-voice.mp3 exists in your GitHub repository.'
+      );
+    });
+  }
+}
+
 function toggleSharinganMode(forceMode) {
   const htmlEl = document.documentElement;
   const currentMode = htmlEl.getAttribute('data-shinobi-mode') || 'chidori';
   const nextMode = forceMode || (currentMode === 'chidori' ? 'sharingan' : 'chidori');
   htmlEl.setAttribute('data-shinobi-mode', nextMode);
 
-  if (typeof ShinobiAudio !== 'undefined') {
-    ShinobiAudio.playSharinganToggle(nextMode === 'sharingan');
+  if (nextMode === 'sharingan') {
+    // Stop Chidori voice when switching to Sharingan
+    if (chidoriVoiceAudio) {
+      chidoriVoiceAudio.pause();
+      chidoriVoiceAudio.currentTime = 0;
+    }
+
+    if (typeof ShinobiAudio !== 'undefined') {
+      ShinobiAudio.playSharinganToggle(true);
+    }
+  } else {
+    // Play your recorded voice instead of synthetic Chidori sound
+    playChidoriVoice();
   }
 
   const labelEl = document.getElementById('sharingan-mode-label');
+
   if (nextMode === 'sharingan') {
     if (labelEl) labelEl.textContent = 'Sharingan Active';
     showToast('Mangekyō Sharingan Activated', 'Visual acuity & Red Team crimson telemetry engaged.');
