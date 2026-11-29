@@ -64,29 +64,34 @@ function toggleMobileMenu() {
   if (menu) menu.classList.toggle('hidden');
 }
 
-// Chidori Voice Recording
-// Required file: assets/chidori-voice.mp3
+// Chidori Voice Recording - Play Only Once
 
 let chidoriVoiceAudio = null;
+let chidoriVoicePlayed = false;
 
-function playChidoriVoice() {
+function playChidoriVoiceOnce() {
+  if (chidoriVoicePlayed) return;
+
   if (!chidoriVoiceAudio) {
     chidoriVoiceAudio = new Audio('assets/chidori-voice.mp3');
     chidoriVoiceAudio.preload = 'auto';
   }
 
-  // Restart recording every time Chidori Mode is selected
-  chidoriVoiceAudio.pause();
   chidoriVoiceAudio.currentTime = 0;
+
+  // Mark as played to prevent replay on mode switching
+  chidoriVoicePlayed = true;
 
   const playPromise = chidoriVoiceAudio.play();
 
   if (playPromise && typeof playPromise.catch === 'function') {
     playPromise.catch((error) => {
-      console.error('Could not play Chidori voice:', error);
+      chidoriVoicePlayed = false;
+      console.error('Chidori voice playback failed:', error);
+
       showToast(
         'Chidori Voice Unavailable',
-        'Check that assets/chidori-voice.mp3 exists in your GitHub repository.'
+        'Check assets/chidori-voice.mp3'
       );
     });
   }
@@ -95,35 +100,40 @@ function playChidoriVoice() {
 function toggleSharinganMode(forceMode) {
   const htmlEl = document.documentElement;
   const currentMode = htmlEl.getAttribute('data-shinobi-mode') || 'chidori';
-  const nextMode = forceMode || (currentMode === 'chidori' ? 'sharingan' : 'chidori');
+
+  const nextMode = forceMode ||
+    (currentMode === 'chidori' ? 'sharingan' : 'chidori');
+
+  // Play Chidori recording on the first button interaction only
+  playChidoriVoiceOnce();
+
   htmlEl.setAttribute('data-shinobi-mode', nextMode);
 
+  // Keep the original Sharingan sound
   if (nextMode === 'sharingan') {
-    // Stop Chidori voice when switching to Sharingan
-    if (chidoriVoiceAudio) {
-      chidoriVoiceAudio.pause();
-      chidoriVoiceAudio.currentTime = 0;
-    }
-
     if (typeof ShinobiAudio !== 'undefined') {
       ShinobiAudio.playSharinganToggle(true);
     }
-  } else {
-    // Play your recorded voice instead of synthetic Chidori sound
-    playChidoriVoice();
   }
 
   const labelEl = document.getElementById('sharingan-mode-label');
 
   if (nextMode === 'sharingan') {
     if (labelEl) labelEl.textContent = 'Sharingan Active';
-    showToast('Mangekyō Sharingan Activated', 'Visual acuity & Red Team crimson telemetry engaged.');
+
+    showToast(
+      'Mangekyō Sharingan Activated',
+      'Visual acuity & Red Team crimson telemetry engaged.'
+    );
   } else {
     if (labelEl) labelEl.textContent = 'Chidori Mode';
-    showToast('Chidori Lightning Mode', 'Electric cyan code architecture telemetry engaged.');
+
+    showToast(
+      'Chidori Lightning Mode',
+      'Electric cyan code architecture telemetry engaged.'
+    );
   }
 }
-
 // 3. Portfolio View Focus Switcher
 function setPortfolioView(mode) {
   if (typeof ShinobiAudio !== 'undefined') ShinobiAudio.playSealClick();
