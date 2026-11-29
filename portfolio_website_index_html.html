@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html lang="en" data-shinobi-mode="chidori" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sawant Shivam Mahendra | Copy Ninja — Code Craft &amp; Cyber Defense</title>
+  <meta name="description" content="Portfolio of Sawant Shivam Mahendra — JavaScript Essentials 1 & 2, Ethical Hacker, and Applied AI & Data Credentials from Cisco Networking Academy, MIT AOE, EY & Microsoft." />
+
+  <!-- Tailwind CSS v4 Browser CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Google Fonts: Cinzel (Shinobi Display), Fraunces (Editorial), Plus Jakarta Sans (UI), JetBrains Mono (Terminal/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* =====================================================================
+       KAKASHI HATAKE ("THE COPY NINJA") DYNAMIC THEME TOKENS
+       Supports seamless switching between Chidori Lightning & Sharingan Mode
+       ===================================================================== */
+    :root,
+    html[data-shinobi-mode="chidori"] {
+      --chakra-primary: #38BDF8;
+      --chakra-secondary: #0284C7;
+      --chakra-glow: rgba(56, 189, 248, 0.32);
+      --chakra-border: rgba(56, 189, 248, 0.45);
+      --chakra-soft: rgba(56, 189, 248, 0.12);
+    }
+
+    html[data-shinobi-mode="sharingan"] {
+      --chakra-primary: #EF4444;
+      --chakra-secondary: #DC2626;
+      --chakra-glow: rgba(239, 68, 68, 0.36);
+      --chakra-border: rgba(239, 68, 68, 0.52);
+      --chakra-soft: rgba(239, 68, 68, 0.14);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0B0E14;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Konohagakure Metallic Forehead Protector Header Bar */
+    .forehead-protector-bar {
+      background: linear-gradient(180deg, rgba(22, 31, 48, 0.94) 0%, rgba(11, 14, 20, 0.96) 100%);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ANBU Tactical Background Grid */
+    .anbu-tactical-grid {
+      background-image:
+        radial-gradient(circle at 18% 20%, var(--chakra-soft), transparent 42%),
+        radial-gradient(circle at 84% 75%, rgba(30, 58, 47, 0.25), transparent 45%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* Dynamic Chakra Accent Utilities */
+    .chakra-text {
+      color: var(--chakra-primary);
+      transition: color 0.3s ease;
+    }
+
+    .chakra-border {
+      border-color: var(--chakra-border);
+      transition: border-color 0.3s ease;
+    }
+
+    .chakra-card-glow {
+      box-shadow: 0 0 36px -10px var(--chakra-glow);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .chakra-btn-primary {
+      background: linear-gradient(135deg, var(--chakra-primary) 0%, var(--chakra-secondary) 100%);
+      box-shadow: 0 8px 24px -6px var(--chakra-glow);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.2s ease;
+    }
+
+    .chakra-btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* Hide native cursor on fine pointer desktop devices when custom cursor is active */
+    @media (pointer: fine) {
+      body.custom-cursor-enabled,
+      body.custom-cursor-enabled a,
+      body.custom-cursor-enabled button,
+      body.custom-cursor-enabled input,
+      body.custom-cursor-enabled [role="button"],
+      body.custom-cursor-enabled .cursor-pointer {
+        cursor: none !important;
+      }
+    }
+
+    @media (pointer: coarse) {
+      #custom-cursor-dot,
+      #custom-cursor-ring,
+      #cursor-trail-canvas {
+        display: none !important;
+      }
+    }
+
+    /* Dual-Layer Kunai & Sharingan Precision Cursor */
+    #custom-cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+    }
+
+    #custom-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 42px;
+      height: 42px;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #custom-cursor-ring.cursor-hover {
+      width: 62px;
+      height: 62px;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+    @keyframes chakraPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 0.9; transform: scale(1.04); }
+    }
+
+    .cursor-ring-svg {
+      animation: spinSlow 9s linear infinite;
+      transform-origin: center;
+    }
+    #custom-cursor-ring.cursor-hover .cursor-ring-svg {
+      animation: spinFast 2.2s linear infinite;
+    }
+    .sharingan-spin {
+      animation: spinSlow 7s linear infinite;
+      transform-origin: center;
+    }
+    .chakra-pulse {
+      animation: chakraPulse 3s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    #cursor-context-tag {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      margin-top: 6px;
+      transform: translateX(-50%) translateY(-4px);
+      opacity: 0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      background: rgba(11, 14, 20, 0.92);
+      border: 1px solid var(--chakra-border);
+      color: var(--chakra-primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    #custom-cursor-ring.cursor-hover #cursor-context-tag.has-label {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Konoha ANBU / Sharingan Iris Boot Intro (0.9s) */
+    #shinobi-boot-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: radial-gradient(circle at center, #111827 0%, #070A0F 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.42s ease;
+    }
+    #shinobi-boot-overlay.boot-complete {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes bootIrisSpin {
+      0% { transform: scale(0.4) rotate(-180deg); opacity: 0; }
+      55% { transform: scale(1.06) rotate(140deg); opacity: 1; }
+      100% { transform: scale(1) rotate(360deg); opacity: 1; }
+    }
+    .boot-iris-svg {
+      animation: bootIrisSpin 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Audio Equalizer Bars */
+    @keyframes eqDance {
+      0%, 100% { transform: scaleY(0.32); }
+      50% { transform: scaleY(1); }
+    }
+    .sfx-eq-bar {
+      width: 2.5px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: var(--chakra-primary);
+      transform-origin: bottom;
+      animation: eqDance 0.75s ease-in-out infinite;
+    }
+    .sfx-muted .sfx-eq-bar {
+      animation: none !important;
+      transform: scaleY(0.25) !important;
+      background-color: #64748B !important;
+    }
+
+    /* Scroll Progress Chakra Bar */
+    #scroll-chakra-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #34D399 0%, var(--chakra-primary) 55%, #EF4444 100%);
+      box-shadow: 0 0 12px var(--chakra-primary);
+      transition: width 0.08s linear;
+    }
+
+    /* 3D Perspective Holographic Tilt & Specular Sheen */
+    .tilt-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+        rgba(255, 255, 255, 0.13),
+        transparent 65%
+      );
+      transition: opacity 0.25s ease;
+      z-index: 20;
+    }
+    .tilt-card:hover .tilt-sheen {
+      opacity: 1;
+    }
+
+    /* Staggered Scroll Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Kakashi Orbiting Chakra Rings */
+    .kakashi-orbit-cw {
+      transform-origin: 60px 60px;
+      animation: spinSlow 14s linear infinite;
+    }
+    .kakashi-orbit-ccw {
+      transform-origin: 60px 60px;
+      animation: spinFast 10s linear infinite;
+    }
+
+    /* Authentic Certificate Guilloche Wave Background */
+    .cert-guilloche-bg {
+      background-color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.08), transparent 46%),
+        repeating-linear-gradient(-28deg, rgba(148, 163, 184, 0.07) 0px, rgba(148, 163, 184, 0.07) 1px, transparent 1px, transparent 9px);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 0A. KONOHA ANBU / SHARINGAN IRIS BOOT INTRO (0.9s)                    -->
+  <!-- ===================================================================== -->
+  <div id="shinobi-boot-overlay" class="no-print" aria-hidden="true">
+    <svg width="88" height="88" viewBox="0 0 36 36" class="boot-iris-svg drop-shadow-[0_0_24px_rgba(239,68,68,0.85)]">
+      <circle cx="18" cy="18" r="16" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.2"/>
+      <circle cx="18" cy="18" r="10.5" fill="none" stroke="#0B0F17" stroke-width="1.4"/>
+      <circle cx="18" cy="7.5" r="2.3" fill="#0B0F17"/>
+      <circle cx="27.1" cy="23.2" r="2.3" fill="#0B0F17"/>
+      <circle cx="8.9" cy="23.2" r="2.3" fill="#0B0F17"/>
+      <circle cx="18" cy="18" r="3.6" fill="#0B0F17"/>
+      <circle cx="16.7" cy="16.7" r="1" fill="#FFFFFF"/>
+    </svg>
+    <div class="text-center space-y-1">
+      <p class="font-mono text-xs tracking-[0.28em] uppercase text-sky-400">ANBU // KONOHAGAKURE</p>
+      <p class="font-cinzel text-sm font-bold tracking-widest text-slate-200">INITIALIZING COPY NINJA PROTOCOL</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 0B. CHIDORI / KAMUI FULL-SCREEN SURGE CANVAS & FLASH OVERLAY          -->
+  <!-- ===================================================================== -->
+  <div id="surge-flash" class="no-print fixed inset-0 z-[8500] pointer-events-none opacity-0 transition-opacity duration-200 bg-sky-400/20"></div>
+  <canvas id="surge-canvas" class="no-print fixed inset-0 z-[8501] pointer-events-none w-full h-full"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 0C. CUSTOM ANIMATED KUNAI & SHARINGAN CURSOR + TRAIL CANVAS           -->
+  <!-- ===================================================================== -->
+  <canvas id="cursor-trail-canvas" class="no-print fixed inset-0 z-[9990] pointer-events-none w-full h-full"></canvas>
+
+  <!-- Outer Spring-Interpolated Chakra / Sharingan Targeting Ring -->
+  <div id="custom-cursor-ring" class="no-print">
+    <svg viewBox="0 0 48 48" class="w-full h-full cursor-ring-svg">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="var(--chakra-primary)" stroke-width="1.4" stroke-dasharray="10 6" opacity="0.85"/>
+      <circle cx="24" cy="24" r="14" fill="none" stroke="var(--chakra-primary)" stroke-width="0.8" opacity="0.4"/>
+      <!-- 3 Tomoe Ticks on Ring -->
+      <circle cx="24" cy="4" r="2.4" fill="var(--chakra-primary)"/>
+      <circle cx="41.3" cy="34" r="2.4" fill="var(--chakra-primary)"/>
+      <circle cx="6.7" cy="34" r="2.4" fill="var(--chakra-primary)"/>
+    </svg>
+    <span id="cursor-context-tag"></span>
+  </div>
+
+  <!-- Inner Sharp Kunai / Crosshair Dot -->
+  <div id="custom-cursor-dot" class="no-print">
+    <svg viewBox="0 0 16 16" class="w-full h-full drop-shadow-[0_0_6px_var(--chakra-primary)]">
+      <polygon points="8,0 13,8 8,16 3,8" fill="var(--chakra-primary)" stroke="#FFFFFF" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION (Replaces alert() cleanly)                         -->
+  <!-- ===================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="no-print hidden fixed bottom-6 right-6 z-[9500] items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-[#111827]/95 border border-slate-700/90 shadow-2xl backdrop-blur-md max-w-sm"
+  >
+    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-bolt text-emerald-400"></i>
+    </div>
+    <div class="min-w-0 flex-grow">
+      <p id="toast-title" class="font-mono text-xs font-bold uppercase tracking-wider text-white">Notification</p>
+      <p id="toast-message" class="text-xs text-slate-300 truncate mt-0.5">Action completed</p>
+    </div>
+    <button type="button" onclick="hideToast()" aria-label="Close Toast" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION: KONOHAGAKURE METALLIC FOREHEAD PROTECTOR              -->
+  <!-- ===================================================================== -->
+  <header class="no-print sticky top-0 z-40 forehead-protector-bar relative">
+    <div id="scroll-chakra-bar"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Left: Metallic Forehead Protector Plate + Hidden Leaf Symbol -->
+      <a href="#dossier" data-cursor-label="HOME" onclick="setPortfolioView('full')" class="flex items-center gap-3 group shrink-0">
+        <div class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 text-slate-950 border border-slate-200 shadow-inner">
+          <!-- Forehead Protector Rivets -->
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+          <!-- Konoha Hidden Leaf SVG -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4C7.5 4 4 7.5 4 12C4 16.5 7.5 20 12 20C15.5 20 18.2 17.5 18.2 14.2C18.2 11.4 16 9.2 13.2 9.2C11 9.2 9.2 11 9.2 13.2C9.2 14.8 10.5 16.1 12.1 16.1"/>
+            <path d="M4 12L2 14.5"/>
+            <path d="M17.5 6.5L21 4L19.5 8"/>
+          </svg>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </div>
+        <div class="hidden sm:block">
+          <p class="font-cinzel text-sm font-extrabold tracking-wider text-white leading-none">SHIVAM SAWANT</p>
+          <p class="font-mono text-[10px] tracking-[0.2em] uppercase chakra-text mt-1">COPY NINJA // CYBER &amp; CODE</p>
+        </div>
+      </a>
+
+      <!-- Center: Unified Section Links -->
+      <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-slate-300">
+        <a href="#dossier" data-cursor-label="DOSSIER" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Dossier</a>
+        <a href="#introduction" data-cursor-label="ETHOS" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Introduction</a>
+        <a href="#jutsu-scrolls" data-cursor-label="JUTSU" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Jutsu Scrolls</a>
+        <a href="#certificates" data-cursor-label="SCROLLS" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5">
+          <span>6 Certificates</span>
+          <span class="font-mono text-[11px] bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] px-1.5 py-0.5 rounded-md">6</span>
+        </a>
+        <a href="#missions" data-cursor-label="MISSIONS" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Internships</a>
+      </nav>
+
+      <!-- Right: Chakra SFX Equalizer + Chidori Surge + Sharingan Mode + Copy Email + Mobile Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Chakra SFX Audio Toggle with 4-Bar Equalizer -->
+        <button
+          type="button"
+          id="sfx-toggle-btn"
+          data-cursor-label="AUDIO"
+          onclick="toggleShinobiAudio()"
+          title="Toggle Procedural Web Audio Shinobi Sound Effects"
+          class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700/90 text-xs font-mono font-semibold text-slate-100 transition-all cursor-pointer"
+        >
+          <span id="sfx-eq-bars" class="flex items-end gap-[2px] h-3" aria-hidden="true">
+            <span class="sfx-eq-bar" style="animation-delay:0ms"></span>
+            <span class="sfx-eq-bar" style="animation-delay:180ms"></span>
+            <span class="sfx-eq-bar" style="animation-delay:340ms"></span>
+            <span class="sfx-eq-bar" style="animation-delay:120ms"></span>
+          </span>
+          <span id="sfx-label" class="hidden sm:inline">SFX: ON</span>
+        </button>
+
+        <!-- Chidori / Kamui Surge Trigger Button -->
+        <button
+          type="button"
+          data-cursor-label="CHIDORI"
+          onclick="triggerChidoriSurge()"
+          title="Unleash Chidori Lightning / Kamui Surge (Shortcut: K)"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-xs font-mono font-bold text-sky-300 transition-all cursor-pointer"
+        >
+          <i class="fa-solid fa-bolt text-sky-400"></i>
+          <span class="hidden md:inline">Chidori</span>
+        </button>
+
+        <!-- Interactive Sharingan Mode Toggle -->
+        <button
+          type="button"
+          id="sharingan-toggle-btn"
+          data-cursor-label="SHARINGAN"
+          onclick="toggleSharinganMode()"
+          title="Activate Mangekyō Sharingan Mode"
+          class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700/90 text-xs font-mono font-semibold text-slate-100 transition-all cursor-pointer"
+        >
+          <svg width="16" height="16" viewBox="0 0 36 36" class="sharingan-spin shrink-0">
+            <circle cx="18" cy="18" r="15" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="9.5" fill="none" stroke="#0B0F17" stroke-width="1.4"/>
+            <circle cx="18" cy="8.5" r="2.1" fill="#0B0F17"/>
+            <circle cx="26.2" cy="22.8" r="2.1" fill="#0B0F17"/>
+            <circle cx="9.8" cy="22.8" r="2.1" fill="#0B0F17"/>
+            <circle cx="18" cy="18" r="3.2" fill="#0B0F17"/>
+          </svg>
+          <span id="sharingan-mode-label" class="hidden sm:inline">Chidori Mode</span>
+        </button>
+
+        <!-- Copy Email Quick Button -->
+        <button
+          type="button"
+          data-cursor-label="COPY"
+          onclick="copyTextToClipboard('sawantshivam1812@gmail.com', 'Shinobi Comms Email Copied')"
+          title="Copy sawantshivam1812@gmail.com"
+          class="hidden 2xl:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#1E3A2F] hover:bg-[#2D5A47] border border-[#2D5A47] text-xs font-mono font-medium text-emerald-200 transition-all cursor-pointer"
+        >
+          <i class="fa-regular fa-envelope text-emerald-400"></i>
+          <span>sawantshivam1812@gmail.com</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Toggle Menu"
+          onclick="toggleMobileMenu()"
+          class="xl:hidden p-2.5 rounded-xl bg-[#161F30] border border-slate-700 text-slate-200 hover:text-white cursor-pointer"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#111827] border-b border-slate-800 px-4 py-3 space-y-1">
+      <a href="#dossier" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">Dossier &amp; Terminal</a>
+      <a href="#introduction" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">Shinobi Introduction</a>
+      <a href="#jutsu-scrolls" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">Jutsu Scrolls (20 Modules)</a>
+      <a href="#certificates" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-emerald-300 font-semibold hover:bg-slate-800">6 Verified Certificates</a>
+      <a href="#missions" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">National Internship Portal</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HERO & LIVE ANBU SHINOBI TERMINAL (#dossier)                       -->
+  <!-- ===================================================================== -->
+  <section id="dossier" class="anbu-tactical-grid relative pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/90 overflow-hidden">
+    <!-- Multi-Layer Background Canvas: Konoha Leaf Petals, Interactive Chakra Nodes & Chidori Bolts -->
+    <canvas id="chakra-canvas" class="no-print absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Column: Shinobi Dossier Identity & Actions -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1E3A2F]/80 border border-[#2D5A47] text-emerald-300 font-mono text-xs tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>ANBU DIVISION // SAWANT SHIVAM MAHENDRA</span>
+          </div>
+
+          <h1 class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+            Code Craft &amp; <br />
+            <span class="chakra-text">Cyber Defense.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Guided by the <strong class="text-white">Copy Ninja</strong> ethos—<span class="chakra-text font-semibold">Observe, Analyze, Replicate, and Defend</span>. Certified across <strong class="text-white">JavaScript Essentials 1 &amp; 2</strong>, <strong class="text-white">Ethical Hacking</strong>, and <strong class="text-white">Applied AI &amp; Data Analytics</strong> through <span class="text-emerald-300 font-medium">Cisco Networking Academy, MIT AOE Pune, EY &amp; Microsoft</span>.
+          </p>
+
+          <!-- Primary Action Controls -->
+          <div class="no-print flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#certificates" data-cursor-label="INSPECT" onclick="setPortfolioView('full')" class="chakra-btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-slate-950 font-bold text-sm sm:text-base">
+              <i class="fa-solid fa-scroll"></i>
+              <span>Inspect 6 Verified Certificates</span>
+            </a>
+            <button type="button" data-cursor-label="SURGE" onclick="triggerChidoriSurge()" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold text-sm sm:text-base transition-all cursor-pointer">
+              <i class="fa-solid fa-bolt text-sky-400"></i>
+              <span>Chidori / Kamui Surge</span>
+            </button>
+            <a href="#js-sandbox" data-cursor-label="EXECUTE" onclick="setPortfolioView('full')" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700 text-slate-100 font-semibold text-sm sm:text-base transition-all">
+              <i class="fa-solid fa-terminal text-emerald-400"></i>
+              <span>JS Sandbox</span>
+            </a>
+            <a href="#introduction" data-cursor-label="ETHOS" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#1E3A2F]/80 hover:bg-[#2D5A47] border border-[#2D5A47] text-emerald-200 font-semibold text-sm sm:text-base transition-all">
+              <i class="fa-solid fa-user-ninja"></i>
+              <span>Introduction Dossier</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Kakashi Shinobi Emblem + Interactive ANBU Terminal -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Kakashi Hatake Tactical Shinobi Emblem Card -->
+          <div class="tilt-card rounded-2xl bg-[#111827]/95 border border-slate-700/80 chakra-card-glow p-4 sm:p-5 flex items-center gap-4">
+            <div class="tilt-sheen"></div>
+            <!-- Custom Kakashi-Inspired Shinobi Silhouette & Left-Eye Sharingan SVG with Orbiting Chakra Rings -->
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#0B0F17] border border-slate-700/90 flex items-center justify-center shrink-0 relative overflow-hidden">
+              <svg width="104" height="104" viewBox="0 0 120 120" fill="none">
+                <defs>
+                  <radialGradient id="kakashiAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Orbiting Chakra Rings -->
+                <circle cx="60" cy="60" r="54" stroke="var(--chakra-primary)" stroke-width="1" stroke-dasharray="14 8" opacity="0.55" class="kakashi-orbit-cw"/>
+                <circle cx="60" cy="60" r="47" stroke="#34D399" stroke-width="0.9" stroke-dasharray="6 10" opacity="0.45" class="kakashi-orbit-ccw"/>
+                <!-- Ambient Breathing Chakra Aura -->
+                <circle cx="60" cy="60" r="50" fill="url(#kakashiAura)" class="chakra-pulse"/>
+                <!-- Gravity-Defying Silver Spiked Hair -->
+                <path d="M26 54C20 42 23 26 35 20C32 13 42 7 52 12C57 5 70 5 76 13C86 9 96 16 92 27C102 31 103 44 95 54L88 62H32L26 54Z" fill="#E2E8F0"/>
+                <path d="M34 48C30 38 35 24 47 20C55 13 69 14 77 22C87 24 92 36 86 48H34Z" fill="#CBD5E1"/>
+                <!-- Tilted Forehead Protector Band & Steel Plate -->
+                <path d="M31 46L89 56L87 67L29 57L31 46Z" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+                <rect x="44" y="47" width="32" height="13" rx="3" transform="rotate(9.5 44 47)" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1"/>
+                <!-- Visible Right Eye (Calm Analytical Slate-Blue) -->
+                <ellipse cx="44" cy="68" rx="6" ry="3.5" fill="#F8FAFC"/>
+                <circle cx="44" cy="68" r="2.3" fill="#0F172A"/>
+                <!-- Left Eye (Sharingan Crimson Glow beneath Tilted Headband) -->
+                <ellipse cx="75" cy="71" rx="6.5" ry="4" fill="#FEE2E2"/>
+                <circle cx="75" cy="71" r="3.4" fill="#DC2626"/>
+                <circle cx="75" cy="71" r="1.4" fill="#090D16"/>
+                <!-- Vertical Scar Line Across Left Eye -->
+                <line x1="75" y1="62" x2="75" y2="81" stroke="#64748B" stroke-width="1.3" stroke-linecap="round"/>
+                <!-- High-Collar Navy Shinobi Mask & Jonin Vest -->
+                <path d="M32 74C46 77 74 77 88 74L84 96C68 103 52 103 36 96L32 74Z" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+                <path d="M22 114C26 98 38 93 60 93C82 93 94 98 98 114H22Z" fill="#1E3A2F" stroke="#2D5A47" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold">RANK: JONIN // ANBU</span>
+              </div>
+              <h2 class="font-cinzel text-base sm:text-lg font-bold text-white leading-snug">The Copy Ninja Dossier</h2>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                "Build it. Break it. Defend it." — Replicating resilient JS architectures &amp; neutralizing cyber threats.
+              </p>
+            </div>
+          </div>
+
+          <!-- Live Interactive ANBU Terminal -->
+          <div class="rounded-2xl bg-[#0D121B] border border-slate-700/90 shadow-2xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-[#161F30] border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 font-mono text-xs text-slate-300">anbu@konoha-cyber:~</span>
+              </div>
+              <span class="font-mono text-[11px] chakra-text">zsh • interactive</span>
+            </div>
+
+            <div id="terminal-body" class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-2.5 max-h-60 overflow-y-auto text-slate-200">
+              <div>
+                <p><span class="text-emerald-400">anbu@konoha:~$</span> <span class="text-white">whoami</span></p>
+                <p class="pl-2 text-slate-300">sawant_shivam_mahendra — Copy Ninja | Full-Stack JS &amp; Ethical Hacker</p>
+              </div>
+              <div>
+                <p><span class="text-emerald-400">anbu@konoha:~$</span> <span class="text-white">ls jutsu/</span></p>
+                <p class="pl-2"><span class="text-sky-400">lightning-js/</span> &nbsp; <span class="text-rose-400">anbu-pentest/</span> &nbsp; <span class="text-emerald-400">applied-ai/</span></p>
+              </div>
+              <div>
+                <p><span class="text-emerald-400">anbu@konoha:~$</span> <span class="text-white">certs --count</span></p>
+                <p class="pl-2 text-amber-300">6 verified scrolls, 20 curriculum modules mastered</p>
+              </div>
+              <div id="terminal-dynamic-log" class="space-y-2"></div>
+
+              <!-- Live Input Line -->
+              <div class="flex items-center gap-2 pt-1">
+                <span class="text-emerald-400 shrink-0">anbu@konoha:~$</span>
+                <input
+                  id="terminal-input"
+                  type="text"
+                  placeholder="Type 'help', 'sharingan --scan', or 'chidori'..."
+                  aria-label="ANBU Terminal Command Input"
+                  class="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Clickable Shinobi Command Chips -->
+            <div class="no-print px-4 py-2.5 bg-[#0B0F17] border-t border-slate-800/90 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-mono text-slate-400 mr-1">Jutsu:</span>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('whoami')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-slate-200 font-mono text-[11px] border border-slate-700 transition cursor-pointer">whoami</button>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('ls jutsu/')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-sky-300 font-mono text-[11px] border border-slate-700 transition cursor-pointer">ls jutsu/</button>
+              <button type="button" data-cursor-label="SCAN" onclick="runTerminalCmd('sharingan --scan')" class="px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 font-mono text-[11px] border border-rose-700/60 transition cursor-pointer">sharingan --scan</button>
+              <button type="button" data-cursor-label="SURGE" onclick="runTerminalCmd('chidori')" class="px-2.5 py-1 rounded-lg bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 font-mono text-[11px] border border-sky-700/60 transition cursor-pointer">chidori</button>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('certs --count')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-amber-300 font-mono text-[11px] border border-slate-700 transition cursor-pointer">certs --count</button>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('cat mission.txt')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-emerald-300 font-mono text-[11px] border border-slate-700 transition cursor-pointer">cat mission.txt</button>
+              <button type="button" data-cursor-label="CLEAR" onclick="runTerminalCmd('clear')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 font-mono text-[11px] border border-slate-800 transition cursor-pointer">clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AT-A-GLANCE SHINOBI METRICS BAR (Animated Counters) -->
+      <div class="mt-14 pt-10 border-t border-slate-800/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Metric 1 -->
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-emerald-500/50 p-6 transition-all" style="--reveal-delay:0ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Credential Vault</span>
+              <i class="fa-solid fa-scroll text-emerald-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="6">6</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Verified Certificates</p>
+            <p class="text-xs text-slate-400 mt-1">Cisco, JS Institute, MIT AOE, EY &amp; Microsoft</p>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-sky-500/50 p-6 transition-all" style="--reveal-delay:90ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Training Scrolls</span>
+              <i class="fa-solid fa-layer-group text-sky-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="20">20</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Curriculum Modules</p>
+            <p class="text-xs text-slate-400 mt-1">6 JSE 1 + 4 JSE 2 + 10 Ethical Hacker</p>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-rose-500/50 p-6 transition-all" style="--reveal-delay:180ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-rose-400">Specializations</span>
+              <i class="fa-solid fa-shield-halved text-rose-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="3">3</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Master Tracks</p>
+            <p class="text-xs text-slate-400 mt-1">Lightning JS, Shadow Prototypes &amp; Ethical Hacking</p>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-amber-500/50 p-6 transition-all" style="--reveal-delay:270ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-amber-400">Field Deployment</span>
+              <i class="fa-solid fa-briefcase text-amber-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="2">2</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Active Internships</p>
+            <p class="text-xs text-slate-400 mt-1">Cisco Virtual 2026 &amp; AI/IBM Cloud SkillsBuild</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. SHINOBI INTRODUCTION & PHILOSOPHY (#introduction — introduction.html) -->
+  <!-- ===================================================================== -->
+  <section id="introduction" class="py-16 sm:py-24 bg-[#111827]/70 border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">
+            SHINOBI DOSSIER // INTRODUCTION.HTML
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">
+            The Copy Ninja Engineering Ethos
+          </h2>
+          <p class="text-slate-300 text-base leading-relaxed">
+            Like Kakashi Hatake mastering over a thousand techniques through disciplined observation, my engineering workflow unites <strong class="text-white">strict JavaScript software craftsmanship</strong>, <strong class="text-white">methodological penetration testing</strong>, and <strong class="text-white">applied AI analytics</strong>.
+          </p>
+        </div>
+
+        <!-- View Focus Toggle (Full Portfolio vs Introduction Dossier Focus) -->
+        <div class="no-print inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#0B0F17] border border-slate-800 self-start lg:self-auto">
+          <button
+            type="button"
+            id="view-btn-full"
+            data-cursor-label="FULL"
+            onclick="setPortfolioView('full')"
+            class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer"
+          >
+            Full Portfolio View
+          </button>
+          <button
+            type="button"
+            id="view-btn-intro"
+            data-cursor-label="FOCUS"
+            onclick="setPortfolioView('intro')"
+            class="px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer"
+          >
+            Introduction Dossier Focus
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Pillars of the Copy Ninja Philosophy -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Pillar 01: Observe -->
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/60 p-6 transition-all group" style="--reveal-delay:0ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-lg">01 // OBSERVE</span>
+            <i class="fa-solid fa-eye text-sky-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Recon &amp; Auditing</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Gathering system intelligence, validating strict data types, and extracting insights from customer and telemetry datasets.
+          </p>
+        </div>
+
+        <!-- Pillar 02: Analyze -->
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-emerald-500/60 p-6 transition-all group" style="--reveal-delay:90ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">02 // ANALYZE</span>
+            <i class="fa-solid fa-brain text-emerald-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Threat &amp; Data Modeling</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Deepening mastery of JavaScript objects, prototype chains, closures, native Set/Map structures, and large language models.
+          </p>
+        </div>
+
+        <!-- Pillar 03: Replicate & Build -->
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-amber-500/60 p-6 transition-all group" style="--reveal-delay:180ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">03 // BUILD</span>
+            <i class="fa-solid fa-code text-amber-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Resilient JS Architecture</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Replicating proven architectural patterns into deterministic, modular, exception-safe, and unit-tested software.
+          </p>
+        </div>
+
+        <!-- Pillar 04: Defend -->
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/60 p-6 transition-all group" style="--reveal-delay:270ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1 rounded-lg">04 // DEFEND</span>
+            <i class="fa-solid fa-shield-halved text-rose-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Blue-Team &amp; AI Defense</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Anticipating vulnerabilities across wired/wireless networks, web applications, cloud, and IoT before adversaries strike.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. JUTSU & SKILL SCROLLS — ALL 3 COURSES & 20 MODULES (#jutsu-scrolls) -->
+  <!-- ===================================================================== -->
+  <section id="jutsu-scrolls" class="portfolio-main-section py-16 sm:py-24 border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header + Track Tabs -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] chakra-text">
+            CURRICULUM ARCHITECTURE // 20 MODULES MASTERED
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">
+            Jutsu &amp; Technical Skill Scrolls
+          </h2>
+          <p class="text-slate-300 text-base">
+            Filter across my three core Cisco Networking Academy &amp; JS Institute mastery tracks—complete with an executable JavaScript sandbox and a Red/Blue Team penetration matrix.
+          </p>
+        </div>
+
+        <!-- Track Filter Tabs -->
+        <div class="no-print flex flex-wrap gap-1.5 bg-[#111827] p-1.5 rounded-2xl border border-slate-800 self-start lg:self-auto">
+          <button type="button" data-track-tab="all" onclick="filterTrackView('all')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer">
+            All Tracks (20)
+          </button>
+          <button type="button" data-track-tab="jse1" onclick="filterTrackView('jse1')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+            Track 01: JSE 1 (6)
+          </button>
+          <button type="button" data-track-tab="jse2" onclick="filterTrackView('jse2')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+            Track 02: JSE 2 (4)
+          </button>
+          <button type="button" data-track-tab="hacker" onclick="filterTrackView('hacker')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+            Track 03: Ethical Hacker (10)
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-12">
+        <!-- =============================================================== -->
+        <!-- TRACK 01: JAVASCRIPT ESSENTIALS 1 (6 MODULES + LIVE SANDBOX)    -->
+        <!-- =============================================================== -->
+        <article data-track="jse1" class="track-panel rounded-3xl bg-[#111827] border border-slate-800 overflow-hidden shadow-2xl">
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-[#161F30] to-[#111827] border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-300">TRACK 01 // LIGHTNING JS</span>
+                <span class="font-mono text-xs text-slate-400">JS Institute &amp; Cisco Networking Academy</span>
+              </div>
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-white">JavaScript Essentials 1</h3>
+              <p class="text-sm text-slate-300">Algorithmic thinking, strict primitive typing, deterministic control structures, and runtime exception debugging.</p>
+            </div>
+            <a href="#certificates" data-cursor-label="CERT" class="no-print inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-mono text-xs font-semibold shrink-0 transition">
+              <i class="fa-solid fa-certificate"></i>
+              <span>Certified 27 Jun 2026</span>
+            </a>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-8">
+            <!-- 6 Modules Grid -->
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400 mb-4">Six-Module Engineering Roadmap</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M01</span>
+                    <i class="fa-solid fa-terminal text-sky-400 text-sm"></i>
+                  </div>
+                  <h5 class="font-bold text-white text-base">Introduction to JavaScript and Computer Programming</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Engine execution fundamentals, client/server runtimes, and program structure.</p>
+                </div>
+
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M02</span>
+                    <i class="fa-solid fa-right-left text-sky-400 text-sm"></i>
+                  </div>
+                  <h5 class="font-bold text-white text-base">Variables, Data Types, Type Casting, and Comments</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Block scoping (<code class="text-sky-300">let</code>/<code class="text-sky-300">const</code>), primitives, and explicit type conversions.</p>
+                </div>
+
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M03</span>
+                    <i class="fa-solid fa-calculator text-sky-400 text-sm"></i>
+                  </div>
+                  <h5 class="font-bold text-white text-base">Operators and User Interaction</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Arithmetic, logical, comparison expressions, and interactive input/output handling.</p>
+                </div>
+
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M04</span>
+                    <i class="fa-solid fa-code-branch text-sky-400 text-sm"></i>
+                  </div>
+                  <h5 class="font-bold text-white text-base">Control Flow – Conditional Execution and Loops</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Deterministic branching (<code class="text-sky-300">if/switch</code>) and iterative loop algorithms.</p>
+                </div>
+
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M05</span>
+                    <i class="fa-solid fa-puzzle-piece text-sky-400 text-sm"></i>
+                  </div>
+                  <h5 class="font-bold text-white text-base">Functions</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Modular decomposition, pure parameters, return pipelines, and arrow expressions.</p>
+                </div>
+
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2.5 py-0.5 rounded">M06</span>
+                    <i class="fa-solid fa-bug text-rose-400 text-sm"></i>
+                  </div>
+                  <h5 class="font-bold text-white text-base">Errors, Exceptions, Debugging, and Troubleshooting</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Catching runtime faults with <code class="text-rose-300">try/catch</code>, stack trace inspection, and fault isolation.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live JSE 1 Runtime Sandbox -->
+            <div id="js-sandbox" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+              <div class="lg:col-span-5 space-y-4">
+                <h4 class="font-display text-xl font-bold text-white">4 Core JSE 1 Engineering Concepts</h4>
+                <div class="space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-right-left text-sky-400 mt-1"></i>
+                    <div>
+                      <p class="text-sm font-bold text-white">Explicit Type Casting</p>
+                      <p class="text-xs text-slate-400">Prevent implicit coercion bugs using strict <code class="text-sky-300">Number()</code> and <code class="text-sky-300">Number.isNaN()</code> guards.</p>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-code-branch text-emerald-400 mt-1"></i>
+                    <div>
+                      <p class="text-sm font-bold text-white">Deterministic Control Flow</p>
+                      <p class="text-xs text-slate-400">Structure clean guard clauses, branches, and predictable loops.</p>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-puzzle-piece text-amber-400 mt-1"></i>
+                    <div>
+                      <p class="text-sm font-bold text-white">Functional Decomposition</p>
+                      <p class="text-xs text-slate-400">Isolate reusable parameters and predictable return contracts.</p>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-bug text-rose-400 mt-1"></i>
+                    <div>
+                      <p class="text-sm font-bold text-white">Exception Handling</p>
+                      <p class="text-xs text-slate-400">Throw descriptive <code class="text-rose-300">TypeError</code> exceptions and catch runtime faults gracefully.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Live Code Runner -->
+              <div class="lg:col-span-7 rounded-2xl bg-[#0B0F17] border border-slate-700/90 overflow-hidden flex flex-col">
+                <div class="px-4 py-2.5 bg-[#161F30] border-b border-slate-800 flex items-center justify-between">
+                  <span class="font-mono text-xs text-sky-300 font-semibold"><i class="fa-solid fa-code mr-1.5"></i>live-sandbox // parseQuota.js</span>
+                  <span class="font-mono text-[11px] text-emerald-400">Interactive JS Runtime</span>
+                </div>
+
+                <pre class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] text-slate-200 overflow-x-auto leading-relaxed"><code><span class="text-sky-400">function</span> <span class="text-amber-300">parseQuota</span>(rawInput) {
+  <span class="text-sky-400">const</span> limit = <span class="text-emerald-300">Number</span>(rawInput);
+  <span class="text-sky-400">if</span> (<span class="text-emerald-300">Number</span>.isNaN(limit)) {
+    <span class="text-rose-400">throw new</span> <span class="text-amber-300">TypeError</span>(<span class="text-emerald-300">"Invalid number"</span>);
+  }
+  <span class="text-sky-400">return</span> limit * <span class="text-purple-300">2</span>;
+}</code></pre>
+
+                <div class="no-print p-4 bg-[#111827] border-t border-slate-800 space-y-3 mt-auto">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-slate-400">Presets:</span>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('21')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-xs transition cursor-pointer">
+                      "21"
+                    </button>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('abc')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-mono text-xs transition cursor-pointer">
+                      "abc"
+                    </button>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('-5')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-mono text-xs transition cursor-pointer">
+                      "-5"
+                    </button>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('100')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-xs transition cursor-pointer">
+                      "100"
+                    </button>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <div class="flex-grow flex items-center bg-[#0B0F17] border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs">
+                      <span class="text-slate-400 mr-1.5">parseQuota("</span>
+                      <input
+                        id="quota-custom-input"
+                        type="text"
+                        value="21"
+                        aria-label="Custom rawInput value"
+                        class="w-full bg-transparent text-sky-300 focus:outline-none"
+                      />
+                      <span class="text-slate-400 ml-1">")</span>
+                    </div>
+                    <button
+                      type="button"
+                      data-cursor-label="EXECUTE"
+                      onclick="executeParseQuota(document.getElementById('quota-custom-input').value)"
+                      class="chakra-btn-primary px-5 py-2.5 rounded-xl text-slate-950 font-mono font-bold text-xs cursor-pointer shrink-0"
+                    >
+                      <i class="fa-solid fa-bolt mr-1"></i> Execute Jutsu
+                    </button>
+                  </div>
+
+                  <!-- Live Console Output -->
+                  <div id="quota-output" class="px-4 py-3 rounded-xl bg-[#0B0F17] border border-slate-800 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-slate-400">// parseQuota("21")</span>
+                    <span class="text-emerald-400 font-bold">⚡ → 42 (number)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- TRACK 02: JAVASCRIPT ESSENTIALS 2 (4 PILLARS + COMPETENCIES)    -->
+        <!-- =============================================================== -->
+        <article data-track="jse2" class="track-panel rounded-3xl bg-[#111827] border border-slate-800 overflow-hidden shadow-2xl">
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-[#161F30] to-[#111827] border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">TRACK 02 // SHADOW PROTOTYPES</span>
+                <span class="font-mono text-xs text-slate-400">JS Institute &amp; Cisco Networking Academy</span>
+              </div>
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-white">JavaScript Essentials 2</h3>
+              <p class="text-sm text-slate-300">Classless objects, prototype inheritance, native Set &amp; Map collections, closures, and unit verification workflows.</p>
+            </div>
+            <a href="#certificates" data-cursor-label="CERT" class="no-print inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-semibold shrink-0 transition">
+              <i class="fa-solid fa-certificate"></i>
+              <span>Certified 27 Jun 2026</span>
+            </a>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Pillar 01 -->
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-lg">PILLAR 01</span>
+                  <i class="fa-solid fa-cubes text-emerald-400 text-lg"></i>
+                </div>
+                <h4 class="font-display text-xl font-bold text-white">Classless Objects</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Object literals, property descriptors (<code class="text-emerald-300">writable</code>, <code class="text-emerald-300">enumerable</code>, <code class="text-emerald-300">configurable</code>), deep cloning without shared mutation, and key enumeration.
+                </p>
+              </div>
+
+              <!-- Pillar 02 -->
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-lg">PILLAR 02</span>
+                  <i class="fa-solid fa-sitemap text-emerald-400 text-lg"></i>
+                </div>
+                <h4 class="font-display text-xl font-bold text-white">Classes &amp; Class-Based Approach</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  ES6 class declarations, constructors, prototype chain delegation, <code class="text-emerald-300">extends</code> inheritance hierarchies, and encapsulated getters &amp; setters.
+                </p>
+              </div>
+
+              <!-- Pillar 03 -->
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-lg">PILLAR 03</span>
+                  <i class="fa-solid fa-database text-sky-400 text-lg"></i>
+                </div>
+                <h4 class="font-display text-xl font-bold text-white">Built-In Objects</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  High-speed keyed collections using native <code class="text-sky-300">Set</code> and <code class="text-sky-300">Map</code> alongside declarative <code class="text-sky-300">Array</code> transformation pipelines (<code class="text-sky-300">map</code>, <code class="text-sky-300">filter</code>, <code class="text-sky-300">reduce</code>).
+                </p>
+              </div>
+
+              <!-- Pillar 04 -->
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-lg">PILLAR 04</span>
+                  <i class="fa-solid fa-bolt text-sky-400 text-lg"></i>
+                </div>
+                <h4 class="font-display text-xl font-bold text-white">Advanced Function Usage</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Lexical closures, asynchronous callbacks, reference versus deep value equality comparison strategies, and systematic unit testing workflows.
+                </p>
+              </div>
+            </div>
+
+            <!-- Technical Competencies Tag Bar -->
+            <div class="p-4 rounded-2xl bg-[#0B0F17] border border-slate-800 flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs text-emerald-400 font-bold mr-2">JSE 2 COMPETENCIES:</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Deep Cloning</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Getters &amp; Setters</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Prototype Delegation</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Property Enumeration</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Set &amp; Map</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Reference vs Value Equality</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Unit Verification</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- TRACK 03: ETHICAL HACKER (10 MODULES / 5 PHASES + RED/BLUE LENS) -->
+        <!-- =============================================================== -->
+        <article data-track="hacker" class="track-panel rounded-3xl bg-[#111827] border border-slate-800 overflow-hidden shadow-2xl">
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-[#1F1219] via-[#161F30] to-[#111827] border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300">TRACK 03 // SHARINGAN RECON &amp; DEFENSE</span>
+                <span class="font-mono text-xs text-slate-400">Cisco Networking Academy • 10 Modules</span>
+              </div>
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-white">Ethical Hacker</h3>
+              <p class="text-sm text-slate-300">Methodological penetration testing, vulnerability exploitation, and proactive blue-team resilience across 5 operational phases.</p>
+            </div>
+
+            <!-- Interactive Red Team / Blue Team Lens Switcher -->
+            <div class="no-print inline-flex items-center gap-1 p-1.5 rounded-2xl bg-[#0B0F17] border border-slate-800 self-start lg:self-auto shrink-0">
+              <button type="button" data-lens="all" onclick="setSecurityLens('all')" class="sec-lens-btn px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer">
+                All Vectors
+              </button>
+              <button type="button" data-lens="red" onclick="setSecurityLens('red')" class="sec-lens-btn px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+                <i class="fa-solid fa-crosshairs text-rose-400 mr-1"></i>Red Team
+              </button>
+              <button type="button" data-lens="blue" onclick="setSecurityLens('blue')" class="sec-lens-btn px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+                <i class="fa-solid fa-shield-halved text-sky-400 mr-1"></i>Blue Team
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-4">
+            <!-- Phase 01 -->
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3">
+                <span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1 rounded-lg">PHASE 01 // SCOPING</span>
+                <h4 class="font-display text-lg font-bold text-white mt-2">Governance &amp; Engagement</h4>
+              </div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300">
+                <p><strong class="text-white">•</strong> Introduction to Ethical Hacking &amp; Penetration Testing</p>
+                <p><strong class="text-white">•</strong> Planning and Scoping a Penetration Testing Assessment</p>
+              </div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">RED TEAM:</strong> Define rules of engagement, target boundaries &amp; legal pentest charters.
+                </p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">BLUE TEAM:</strong> Establish authorization controls, incident escalation &amp; audit governance.
+                </p>
+              </div>
+            </div>
+
+            <!-- Phase 02 -->
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3">
+                <span class="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">PHASE 02 // RECON</span>
+                <h4 class="font-display text-lg font-bold text-white mt-2">Discovery &amp; Human Vectors</h4>
+              </div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300">
+                <p><strong class="text-white">•</strong> Information Gathering and Vulnerability Scanning</p>
+                <p><strong class="text-white">•</strong> Social Engineering Attacks</p>
+              </div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">RED TEAM:</strong> Active/passive OSINT enumeration, port/service scanning &amp; phishing simulations.
+                </p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">BLUE TEAM:</strong> Minimize external attack surface &amp; enforce anti-phishing security awareness.
+                </p>
+              </div>
+            </div>
+
+            <!-- Phase 03 -->
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3">
+                <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-lg">PHASE 03 // INFRA</span>
+                <h4 class="font-display text-lg font-bold text-white mt-2">Network &amp; Edge Exploitation</h4>
+              </div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300">
+                <p><strong class="text-white">•</strong> Exploiting Wired and Wireless Networks</p>
+                <p><strong class="text-white">•</strong> Cloud, Mobile, and IoT Security</p>
+              </div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">RED TEAM:</strong> Assess Wi-Fi handshakes, ARP/VLAN flaws, cloud IAM misconfigs &amp; IoT firmware.
+                </p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">BLUE TEAM:</strong> Segment network VLANs, enforce WPA3/802.1X &amp; harden cloud/IoT endpoints.
+                </p>
+              </div>
+            </div>
+
+            <!-- Phase 04 -->
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3">
+                <span class="font-mono text-xs font-bold text-purple-400 bg-purple-500/10 border border-purple-500/30 px-2.5 py-1 rounded-lg">PHASE 04 // APPS</span>
+                <h4 class="font-display text-lg font-bold text-white mt-2">App Exploits &amp; Persistence</h4>
+              </div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300">
+                <p><strong class="text-white">•</strong> Exploiting Application-Based Vulnerabilities</p>
+                <p><strong class="text-white">•</strong> Performing Post-Exploitation Techniques</p>
+              </div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">RED TEAM:</strong> Test OWASP injection/XSS/auth flaws, privilege escalation &amp; lateral movement.
+                </p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">BLUE TEAM:</strong> Strict input sanitization, least-privilege IAM &amp; EDR behavioral anomaly detection.
+                </p>
+              </div>
+            </div>
+
+            <!-- Phase 05 -->
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3">
+                <span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">PHASE 05 // REPORT</span>
+                <h4 class="font-display text-lg font-bold text-white mt-2">Remediation &amp; Code Analysis</h4>
+              </div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300">
+                <p><strong class="text-white">•</strong> Reporting and Communication</p>
+                <p><strong class="text-white">•</strong> Tools and Code Analysis</p>
+              </div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">RED TEAM:</strong> Classify pentest tooling by use case &amp; audit static scripts/exploits.
+                </p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg">
+                  <strong class="font-mono">BLUE TEAM:</strong> Deliver executive vulnerability reports with prioritized CVSS mitigation roadmaps.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. VERIFIED CREDENTIAL SCROLLS — ALL 6 EXACT CERTIFICATES (#certificates) -->
+  <!-- ===================================================================== -->
+  <section id="certificates" class="portfolio-main-section py-16 sm:py-24 bg-[#111827]/60 border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Search & Category Filter Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">
+            AUTHENTICATED CREDENTIAL SCROLLS // 6 VERIFIED
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">
+            Verified Certificates Vault
+          </h2>
+          <p class="text-slate-300 text-base">
+            Click any certificate scroll to inspect it in full-screen Sharingan Seal view, or copy its official verification ID.
+          </p>
+        </div>
+
+        <div class="no-print flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <!-- Live Search Input -->
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              id="cert-search-input"
+              type="text"
+              oninput="applyCertFilters()"
+              placeholder="Search cert, ID, MIT, EY..."
+              aria-label="Search Verified Certificates"
+              class="w-full sm:w-56 pl-9 pr-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-slate-700 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"
+            />
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex flex-wrap gap-1.5 bg-[#0B0F17] p-1.5 rounded-2xl border border-slate-800">
+            <button type="button" data-cert-filter="all" onclick="setCertCategory('all')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer">
+              All (6)
+            </button>
+            <button type="button" data-cert-filter="js" onclick="setCertCategory('js')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+              JavaScript (2)
+            </button>
+            <button type="button" data-cert-filter="ai" onclick="setCertCategory('ai')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+              Cyber &amp; AI (4)
+            </button>
+            <button type="button" data-cert-filter="mit" onclick="setCertCategory('mit')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+              MIT AOE (2)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="cert-empty-state" class="hidden rounded-2xl bg-[#0B0F17] border border-slate-800 p-10 text-center space-y-3 mb-8">
+        <i class="fa-solid fa-scroll text-slate-500 text-3xl"></i>
+        <p class="font-display text-xl font-bold text-white">No matching credential scrolls found</p>
+        <p class="text-sm text-slate-400">Clear your search filter or select "All (6)" to view all verified certificates.</p>
+      </div>
+
+      <!-- 6 CERTIFICATE REPLICA CARDS GRID -->
+      <div id="certificates-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- =============================================================== -->
+        <!-- CERT 1: JAVASCRIPT ESSENTIALS 1                                 -->
+        <!-- =============================================================== -->
+        <div
+          data-cert-category="js"
+          data-cert-org="cisco"
+          data-cert-search="javascript essentials 1 cisco networking academy js institute lynn bloomer 27 jun 2026 94d16285-c03a-4c66-b9de-bb4731fd6d19"
+          data-cursor-label="INSPECT"
+          class="cert-card tilt-card reveal-item group rounded-3xl bg-[#161F30] border border-slate-700/80 hover:border-sky-400/70 p-4 sm:p-6 flex flex-col justify-between shadow-xl transition-all"
+        >
+          <div class="tilt-sheen"></div>
+          <!-- Official Certificate Replica -->
+          <div id="cert-replica-0" onclick="openCertModal(0)" class="cert-guilloche-bg text-slate-900 rounded-2xl border-4 border-slate-200 p-5 sm:p-7 shadow-inner cursor-pointer relative overflow-hidden">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="text-left">
+                  <div class="flex items-center gap-1 text-[#049FD9] font-extrabold text-xs tracking-widest">
+                    <span>|</span><span>|</span><span class="text-sm">|</span><span>|</span><span>|</span>
+                  </div>
+                  <p class="font-extrabold text-[11px] text-slate-900 leading-tight">Cisco<br/>Networking<br/>Academy</p>
+                </div>
+                <div class="h-8 w-px bg-slate-300"></div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-1 rounded bg-amber-400 text-slate-950 font-black text-xs">JS</span>
+                  <div>
+                    <p class="font-extrabold text-xs text-slate-900 tracking-tight leading-none">INSTITUTE</p>
+                    <p class="text-[8px] text-slate-500 mt-0.5">Open Education &amp; Development Group</p>
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2 py-1 rounded bg-sky-50 text-sky-700 border border-sky-200">JSE 1</span>
+            </div>
+
+            <div class="text-center py-6 space-y-2.5">
+              <p class="text-xs text-slate-600">This certificate is awarded to</p>
+              <h3 class="text-lg sm:text-2xl font-extrabold tracking-wide text-[#0B4F9F] uppercase">
+                SAWANT SHIVAM MAHENDRA
+              </h3>
+              <p class="text-xs text-slate-600">for successfully completing</p>
+              <p class="text-base sm:text-xl font-extrabold text-[#0B4F9F]">JavaScript Essentials 1</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                offered by Networking Academy<br/>through the Cisco Networking Academy program.
+              </p>
+            </div>
+
+            <div class="border-t border-slate-200 pt-3 flex items-end justify-between text-[11px]">
+              <div>
+                <p class="font-display italic text-base text-slate-800 leading-none mb-1">Lynn Bloomer</p>
+                <p class="font-bold text-slate-800">Lynn Bloomer</p>
+                <p class="text-[10px] text-slate-500">Director, Cisco Networking Academy</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900">27 Jun 2026</p>
+                <p class="text-[10px] text-slate-500">Completion Date</p>
+              </div>
+            </div>
+
+            <p class="text-center font-mono text-[9px] text-slate-500 mt-3 pt-2 border-t border-slate-100">
+              Cert ID: 94d16285-c03a-4c66-b9de-bb4731fd6d19
+            </p>
+          </div>
+
+          <!-- Card Action Footer -->
+          <div class="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-cursor-label="COPY" onclick="copyTextToClipboard('94d16285-c03a-4c66-b9de-bb4731fd6d19', 'JSE 1 Cert ID Copied')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B0F17] hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">
+              <i class="fa-regular fa-copy text-sky-400"></i>
+              <span>Copy ID</span>
+            </button>
+            <button type="button" data-cursor-label="INSPECT" onclick="openCertModal(0)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-mono font-bold text-sky-300 transition cursor-pointer">
+              <i class="fa-solid fa-expand"></i>
+              <span>Inspect Scroll</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- CERT 2: JAVASCRIPT ESSENTIALS 2                                 -->
+        <!-- =============================================================== -->
+        <div
+          data-cert-category="js"
+          data-cert-org="cisco"
+          data-cert-search="javascript essentials 2 cisco networking academy js institute lynn bloomer 27 jun 2026 b62966c3-8b78-4419-b0bf-8cae92281e70"
+          data-cursor-label="INSPECT"
+          class="cert-card tilt-card reveal-item group rounded-3xl bg-[#161F30] border border-slate-700/80 hover:border-sky-400/70 p-4 sm:p-6 flex flex-col justify-between shadow-xl transition-all"
+        >
+          <div class="tilt-sheen"></div>
+          <!-- Official Certificate Replica -->
+          <div id="cert-replica-1" onclick="openCertModal(1)" class="cert-guilloche-bg text-slate-900 rounded-2xl border-4 border-slate-200 p-5 sm:p-7 shadow-inner cursor-pointer relative overflow-hidden">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="text-left">
+                  <div class="flex items-center gap-1 text-[#049FD9] font-extrabold text-xs tracking-widest">
+                    <span>|</span><span>|</span><span class="text-sm">|</span><span>|</span><span>|</span>
+                  </div>
+                  <p class="font-extrabold text-[11px] text-slate-900 leading-tight">Cisco<br/>Networking<br/>Academy</p>
+                </div>
+                <div class="h-8 w-px bg-slate-300"></div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-1 rounded bg-amber-400 text-slate-950 font-black text-xs">JS</span>
+                  <div>
+                    <p class="font-extrabold text-xs text-slate-900 tracking-tight leading-none">INSTITUTE</p>
+                    <p class="text-[8px] text-slate-500 mt-0.5">Open Education &amp; Development Group</p>
+                  </div>
+                </div>
+              </div>
+              <span class="font-mono text-[10px] font-bold px-2 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">JSE 2</span>
+            </div>
+
+            <div class="text-center py-6 space-y-2.5">
+              <p class="text-xs text-slate-600">This certificate is awarded to</p>
+              <h3 class="text-lg sm:text-2xl font-extrabold tracking-wide text-[#0B4F9F] uppercase">
+                SAWANT SHIVAM MAHENDRA
+              </h3>
+              <p class="text-xs text-slate-600">for successfully completing</p>
+              <p class="text-base sm:text-xl font-extrabold text-[#0B4F9F]">JavaScript Essentials 2</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                offered by Networking Academy<br/>through the Cisco Networking Academy program.
+              </p>
+            </div>
+
+            <div class="border-t border-slate-200 pt-3 flex items-end justify-between text-[11px]">
+              <div>
+                <p class="font-display italic text-base text-slate-800 leading-none mb-1">Lynn Bloomer</p>
+                <p class="font-bold text-slate-800">Lynn Bloomer</p>
+                <p class="text-[10px] text-slate-500">Director, Cisco Networking Academy</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900">27 Jun 2026</p>
+                <p class="text-[10px] text-slate-500">Completion Date</p>
+              </div>
+            </div>
+
+            <p class="text-center font-mono text-[9px] text-slate-500 mt-3 pt-2 border-t border-slate-100">
+              Cert ID: b62966c3-8b78-4419-b0bf-8cae92281e70
+            </p>
+          </div>
+
+          <!-- Card Action Footer -->
+          <div class="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-cursor-label="COPY" onclick="copyTextToClipboard('b62966c3-8b78-4419-b0bf-8cae92281e70', 'JSE 2 Cert ID Copied')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B0F17] hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">
+              <i class="fa-regular fa-copy text-emerald-400"></i>
+              <span>Copy ID</span>
+            </button>
+            <button type="button" data-cursor-label="INSPECT" onclick="openCertModal(1)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300 transition cursor-pointer">
+              <i class="fa-solid fa-expand"></i>
+              <span>Inspect Scroll</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- CERT 3: INTRODUCTION TO MODERN AI (CISCO NETWORKING ACADEMY)    -->
+        <!-- =============================================================== -->
+        <div
+          data-cert-category="ai"
+          data-cert-org="cisco"
+          data-cert-search="introduction to modern ai cisco networking academy lynn bloomer jun 10 2026 llm machine learning multimodal"
+          data-cursor-label="INSPECT"
+          class="cert-card tilt-card reveal-item group rounded-3xl bg-[#161F30] border border-slate-700/80 hover:border-emerald-400/70 p-4 sm:p-6 flex flex-col justify-between shadow-xl transition-all"
+        >
+          <div class="tilt-sheen"></div>
+          <!-- Official Certificate Replica -->
+          <div id="cert-replica-2" onclick="openCertModal(2)" class="cert-guilloche-bg text-slate-900 rounded-2xl border-4 border-slate-200 p-5 sm:p-6 shadow-inner cursor-pointer relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[#049FD9] font-black text-xs tracking-widest">||l|l||</span>
+                <div>
+                  <p class="text-[10px] text-slate-500 leading-none">Networking</p>
+                  <p class="font-extrabold text-sm text-slate-900 leading-tight">CISCO Academy</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono text-[10px] font-bold">VERIFIED</span>
+            </div>
+
+            <div class="mt-3 space-y-1.5">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#0F172A]">Certificate of Course Completion</h3>
+              <p class="text-sm sm:text-base font-extrabold text-[#0284C7] tracking-wide">SAWANT SHIVAM MAHENDRA</p>
+              <p class="text-[11px] text-slate-600">
+                has successfully achieved student level credential for completing the <strong class="text-slate-900">Introduction to Modern AI</strong> course.
+              </p>
+            </div>
+
+            <div class="mt-2.5 bg-slate-50/90 border border-slate-200/90 rounded-xl p-2.5">
+              <p class="text-[10px] font-bold text-slate-700 mb-1">The student was able to proficiently:</p>
+              <ul class="text-[9.5px] text-slate-600 space-y-0.5 list-disc pl-3.5 leading-snug">
+                <li>Explain basic concepts in AI and Machine Learning.</li>
+                <li>Use photo apps to classify objects, blur backgrounds, and explain object detection &amp; image segmentation.</li>
+                <li>Use machine translation and explain nuances &amp; limitations of AI translation.</li>
+                <li>Explain fundamentals of Large Language Models (LLMs) and prompt engineering.</li>
+                <li>Demonstrate LLM chatbot workflows: idea generation, summarization, rewording, and grading.</li>
+                <li>Utilize two-way chatbot dialogue &amp; multi-chatbot collaboration to achieve goals.</li>
+                <li>Use LLMs with web tools (search, scraping) and multimodal image + text prompting.</li>
+              </ul>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-end justify-between text-[10px]">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-1 rounded bg-emerald-600 text-white font-bold text-[9px]">Cisco Verified</span>
+                <span class="text-slate-500 font-mono">Issued on: <strong class="text-slate-800">Jun 10, 2026</strong></span>
+              </div>
+              <div class="text-right">
+                <p class="font-display italic text-sm text-slate-800 leading-none">Lynn Bloomer</p>
+                <p class="text-[9px] text-slate-500">Director, Cisco Networking Academy</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Action Footer -->
+          <div class="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs text-slate-400">Issued: Jun 10, 2026</span>
+            <button type="button" data-cursor-label="INSPECT" onclick="openCertModal(2)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-300 transition cursor-pointer">
+              <i class="fa-solid fa-expand"></i>
+              <span>Inspect Scroll</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- CERT 4: DATA ANALYTICS ESSENTIALS (MIT AOE ALANDI PUNE)         -->
+        <!-- =============================================================== -->
+        <div
+          data-cert-category="ai"
+          data-cert-org="mit"
+          data-cert-search="data analytics essentials cisco networking academy mit academy of engineering alandi pune anuradha pawar 09 jun 2026 a0a88ac8-6d33-40af-a71d-f3f1502b8c90"
+          data-cursor-label="INSPECT"
+          class="cert-card tilt-card reveal-item group rounded-3xl bg-[#161F30] border border-slate-700/80 hover:border-sky-400/70 p-4 sm:p-6 flex flex-col justify-between shadow-xl transition-all"
+        >
+          <div class="tilt-sheen"></div>
+          <!-- Official Certificate Replica -->
+          <div id="cert-replica-3" onclick="openCertModal(3)" class="cert-guilloche-bg text-slate-900 rounded-2xl border-4 border-slate-200 p-5 sm:p-7 shadow-inner cursor-pointer relative overflow-hidden">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <p class="font-extrabold text-[11px] text-slate-900 leading-tight">Cisco<br/>Networking<br/>Academy</p>
+              </div>
+              <div class="flex items-center gap-2 text-right">
+                <span class="font-black text-base tracking-tight text-[#0F172A]">MIT</span>
+                <div class="h-6 w-px bg-slate-300"></div>
+                <p class="text-[10px] font-bold text-slate-800 leading-tight text-left">Academy of<br/>Engineering</p>
+              </div>
+            </div>
+
+            <div class="text-center py-6 space-y-2.5">
+              <p class="text-xs text-slate-600">This certificate is awarded to</p>
+              <h3 class="text-lg sm:text-2xl font-extrabold tracking-wide text-[#0B4F9F] uppercase">
+                SAWANT SHIVAM MAHENDRA
+              </h3>
+              <p class="text-xs text-slate-600">for successfully completing</p>
+              <p class="text-base sm:text-xl font-extrabold text-[#0B4F9F]">Data Analytics Essentials</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                offered by <strong class="text-slate-800">MIT Academy of Engineering, alandi Pune</strong><br/>through the Cisco Networking Academy program.
+              </p>
+            </div>
+
+            <div class="border-t border-slate-200 pt-3 flex items-end justify-between text-[11px]">
+              <div>
+                <p class="font-display italic text-base text-slate-800 leading-none mb-1">Anuradha Pawar</p>
+                <p class="font-bold text-slate-800">Anuradha Pawar</p>
+                <p class="text-[10px] text-slate-500">Instructor • MIT AOE, alandi Pune</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900">09 Jun 2026</p>
+                <p class="text-[10px] text-slate-500">Completion Date</p>
+              </div>
+            </div>
+
+            <p class="text-center font-mono text-[9px] text-slate-500 mt-3 pt-2 border-t border-slate-100">
+              Cert ID: a0a88ac8-6d33-40af-a71d-f3f1502b8c90
+            </p>
+          </div>
+
+          <!-- Card Action Footer -->
+          <div class="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-cursor-label="COPY" onclick="copyTextToClipboard('a0a88ac8-6d33-40af-a71d-f3f1502b8c90', 'Data Analytics Cert ID Copied')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B0F17] hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">
+              <i class="fa-regular fa-copy text-sky-400"></i>
+              <span>Copy ID</span>
+            </button>
+            <button type="button" data-cursor-label="INSPECT" onclick="openCertModal(3)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-mono font-bold text-sky-300 transition cursor-pointer">
+              <i class="fa-solid fa-expand"></i>
+              <span>Inspect Scroll</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- CERT 5: APPLY AI: ANALYZE CUSTOMER REVIEWS (MIT AOE PUNE)       -->
+        <!-- =============================================================== -->
+        <div
+          data-cert-category="ai"
+          data-cert-org="mit"
+          data-cert-search="apply ai analyze customer reviews cisco networking academy mit academy of engineering alandi pune anuradha pawar 09 jun 2026 f6e8cb02-4790-48e3-885f-a6a9aa61be65"
+          data-cursor-label="INSPECT"
+          class="cert-card tilt-card reveal-item group rounded-3xl bg-[#161F30] border border-slate-700/80 hover:border-sky-400/70 p-4 sm:p-6 flex flex-col justify-between shadow-xl transition-all"
+        >
+          <div class="tilt-sheen"></div>
+          <!-- Official Certificate Replica -->
+          <div id="cert-replica-4" onclick="openCertModal(4)" class="cert-guilloche-bg text-slate-900 rounded-2xl border-4 border-slate-200 p-5 sm:p-7 shadow-inner cursor-pointer relative overflow-hidden">
+            <div class="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
+              <div>
+                <p class="font-extrabold text-[11px] text-slate-900 leading-tight">Cisco<br/>Networking<br/>Academy</p>
+              </div>
+              <div class="flex items-center gap-2 text-right">
+                <span class="font-black text-base tracking-tight text-[#0F172A]">MIT</span>
+                <div class="h-6 w-px bg-slate-300"></div>
+                <p class="text-[10px] font-bold text-slate-800 leading-tight text-left">Academy of<br/>Engineering</p>
+              </div>
+            </div>
+
+            <div class="text-center py-6 space-y-2.5">
+              <p class="text-xs text-slate-600">This certificate is awarded to</p>
+              <h3 class="text-lg sm:text-2xl font-extrabold tracking-wide text-[#0B4F9F] uppercase">
+                SAWANT SHIVAM MAHENDRA
+              </h3>
+              <p class="text-xs text-slate-600">for successfully completing</p>
+              <p class="text-base sm:text-xl font-extrabold text-[#0B4F9F]">Apply AI: Analyze Customer Reviews</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                offered by <strong class="text-slate-800">MIT Academy of Engineering, alandi Pune</strong><br/>through the Cisco Networking Academy program.
+              </p>
+            </div>
+
+            <div class="border-t border-slate-200 pt-3 flex items-end justify-between text-[11px]">
+              <div>
+                <p class="font-display italic text-base text-slate-800 leading-none mb-1">Anuradha Pawar</p>
+                <p class="font-bold text-slate-800">Anuradha Pawar</p>
+                <p class="text-[10px] text-slate-500">Instructor • MIT AOE, alandi Pune</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900">09 Jun 2026</p>
+                <p class="text-[10px] text-slate-500">Completion Date</p>
+              </div>
+            </div>
+
+            <p class="text-center font-mono text-[9px] text-slate-500 mt-3 pt-2 border-t border-slate-100">
+              Cert ID: f6e8cb02-4790-48e3-885f-a6a9aa61be65
+            </p>
+          </div>
+
+          <!-- Card Action Footer -->
+          <div class="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-cursor-label="COPY" onclick="copyTextToClipboard('f6e8cb02-4790-48e3-885f-a6a9aa61be65', 'Apply AI Cert ID Copied')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B0F17] hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 transition cursor-pointer">
+              <i class="fa-regular fa-copy text-sky-400"></i>
+              <span>Copy ID</span>
+            </button>
+            <button type="button" data-cursor-label="INSPECT" onclick="openCertModal(4)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs font-mono font-bold text-sky-300 transition cursor-pointer">
+              <i class="fa-solid fa-expand"></i>
+              <span>Inspect Scroll</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- CERT 6: AI SKILLS PASSPORT (EY & MICROSOFT)                     -->
+        <!-- =============================================================== -->
+        <div
+          data-cert-category="ai"
+          data-cert-org="ey-ms"
+          data-cert-search="ai skills passport ey microsoft building a better working world sustainability business entrepreneurship technology"
+          data-cursor-label="INSPECT"
+          class="cert-card tilt-card reveal-item group rounded-3xl bg-[#161F30] border border-slate-700/80 hover:border-amber-400/70 p-4 sm:p-6 flex flex-col justify-between shadow-xl transition-all"
+        >
+          <div class="tilt-sheen"></div>
+          <!-- Official EY & Microsoft Framed Certificate Replica -->
+          <div id="cert-replica-5" onclick="openCertModal(5)" class="rounded-2xl bg-gradient-to-br from-[#061329] via-[#0B2347] to-[#061329] p-3.5 sm:p-5 shadow-inner cursor-pointer">
+            <div class="bg-white text-slate-900 rounded-xl p-5 sm:p-6 border-b-8 border-slate-300">
+              <!-- EY & Microsoft Header Logos -->
+              <div class="flex items-center gap-4 pb-4 border-b border-slate-100">
+                <div>
+                  <div class="w-8 h-1.5 bg-amber-400 -skew-y-12 mb-0.5"></div>
+                  <p class="font-black text-xl tracking-tight text-slate-900 leading-none">EY</p>
+                  <p class="text-[8px] text-slate-600 leading-tight mt-0.5">Building a better<br/>working world</p>
+                </div>
+                <div class="h-8 w-px bg-slate-200"></div>
+                <div class="flex items-center gap-2">
+                  <div class="grid grid-cols-2 gap-0.5 w-4 h-4">
+                    <span class="bg-[#F25022] block"></span>
+                    <span class="bg-[#7FBA00] block"></span>
+                    <span class="bg-[#00A4EF] block"></span>
+                    <span class="bg-[#FFB900] block"></span>
+                  </div>
+                  <span class="font-bold text-sm text-slate-700">Microsoft</span>
+                </div>
+              </div>
+
+              <!-- Body -->
+              <div class="text-center py-6 space-y-2">
+                <h3 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 leading-none">CERTIFICATE</h3>
+                <p class="text-sm sm:text-base font-medium tracking-widest text-slate-700">OF COMPLETION</p>
+                <p class="text-xs text-slate-600 pt-1">This is to certify that</p>
+                <p class="text-lg sm:text-2xl font-black text-slate-950 tracking-wide">SAWANT SHIVAM MAHENDRA</p>
+                <p class="text-xs text-slate-600">has successfully completed the course</p>
+                <p class="text-base sm:text-lg font-extrabold text-slate-900">AI Skills Passport</p>
+                <p class="text-xs text-slate-700">offered by EY and Microsoft</p>
+              </div>
+
+              <p class="text-center text-[9.5px] text-slate-600 leading-relaxed pt-2 border-t border-slate-100">
+                Participant has completed both the general and employability sections and at least one of the employability sections covering Sustainability, Business &amp; Entrepreneurship, or Technology
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Action Footer -->
+          <div class="no-print mt-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs text-amber-300">EY × Microsoft Joint Credential</span>
+            <button type="button" data-cursor-label="INSPECT" onclick="openCertModal(5)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-mono font-bold text-amber-300 transition cursor-pointer">
+              <i class="fa-solid fa-expand"></i>
+              <span>Inspect Scroll</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. ACTIVE FIELD DEPLOYMENTS — NATIONAL INTERNSHIP PORTAL (#missions)  -->
+  <!-- ===================================================================== -->
+  <section id="missions" class="portfolio-main-section py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400">
+            FIELD DEPLOYMENT // NATIONAL INTERNSHIP PORTAL
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">
+            Putting Skills to Work: Active Internships
+          </h2>
+          <p class="text-slate-300 text-base">
+            Verified applications registered on the National Internship Portal (NEAT), applying networking, ethical hacking, and cloud AI foundations to industry programs.
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-3">
+          <button type="button" data-cursor-label="COPY" onclick="copyTextToClipboard('sawantshivam1812@gmail.com', 'Email Address Copied')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E3A2F] hover:bg-[#2D5A47] border border-[#2D5A47] text-xs font-mono font-semibold text-emerald-200 transition cursor-pointer">
+            <i class="fa-regular fa-envelope text-emerald-400"></i>
+            <span>sawantshivam1812@gmail.com</span>
+          </button>
+          <button type="button" data-cursor-label="PRINT" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700 text-xs font-mono font-semibold text-slate-200 transition cursor-pointer">
+            <i class="fa-solid fa-print text-sky-400"></i>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Internship 1 -->
+        <div class="tilt-card reveal-item rounded-2xl bg-[#111827] border border-slate-800 hover:border-sky-500/50 p-6 sm:p-7 space-y-4 transition">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-300">PRIVATE INTERNSHIP // 01</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Applied
+            </span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+            CISCO VIRTUAL INTERNSHIP PROGRAM 2026
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Applying Cisco Networking Academy foundations in cybersecurity defense, network exploitation analysis, and JavaScript automation.
+          </p>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
+            <span>Portal: National Internship Portal</span>
+            <span class="text-slate-200">2026-04-25 13:01:54</span>
+          </div>
+        </div>
+
+        <!-- Internship 2 -->
+        <div class="tilt-card reveal-item rounded-2xl bg-[#111827] border border-slate-800 hover:border-emerald-500/50 p-6 sm:p-7 space-y-4 transition" style="--reveal-delay:120ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">PRIVATE INTERNSHIP // 02</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Applied
+            </span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+            4-WEEKS INTERNSHIP – SKILLSBUILD FOR COLLEGE ON AI &amp; IBM CLOUD – MAY 2026
+          </h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Deploying LLM prompting, multimodal AI workflows, and cloud data analytics pipelines on IBM Cloud infrastructure.
+          </p>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
+            <span>Portal: National Internship Portal</span>
+            <span class="text-slate-200">2026-04-25 13:26:10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#080B10] border-t border-slate-800/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <span class="font-cinzel font-bold text-white text-sm tracking-wider">SAWANT SHIVAM MAHENDRA</span>
+        <span>•</span>
+        <span class="font-mono chakra-text">Build it. Break it. Defend it.</span>
+      </div>
+      <div class="font-mono text-center sm:text-right">
+        <span>6 Certificates • 20 Modules • Copy Ninja Cyber &amp; Code Architecture</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FULL-SCREEN SHARINGAN SEAL CERTIFICATE MODAL                          -->
+  <!-- ===================================================================== -->
+  <div
+    id="cert-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-cert-title"
+    onclick="if (event.target === this) closeCertModal()"
+    class="no-print hidden fixed inset-0 z-[9200] bg-black/85 backdrop-blur-md p-4 sm:p-6 items-center justify-center overflow-y-auto"
+  >
+    <div class="w-full max-w-3xl rounded-3xl bg-[#111827] border border-slate-700 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-[#161F30] border-b border-slate-800 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-wider chakra-text">Sharingan Scroll Verification</p>
+          <h3 id="modal-cert-title" class="font-cinzel text-lg font-bold text-white truncate">Certificate Title</h3>
+          <p id="modal-cert-meta" class="font-mono text-xs text-slate-400 truncate mt-0.5">Metadata</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            id="modal-copy-id-btn"
+            data-cursor-label="COPY"
+            class="px-3.5 py-2 rounded-xl bg-[#1E3A2F] hover:bg-[#2D5A47] border border-[#2D5A47] text-xs font-mono font-semibold text-emerald-200 transition cursor-pointer"
+          >
+            <i class="fa-regular fa-copy mr-1"></i> Copy ID
+          </button>
+          <button
+            type="button"
+            data-cursor-label="CLOSE"
+            onclick="closeCertModal()"
+            aria-label="Close Certificate Modal"
+            class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="modal-cert-body" class="p-5 sm:p-8 bg-[#0B0F17]"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // =====================================================================
+    // 0. PROCEDURAL WEB AUDIO API SHINOBI SOUND EFFECTS ENGINE
+    //    Zero external audio URLs — 100% synthesized chakra & blade acoustics
+    // =====================================================================
+    const ShinobiAudio = {
+      ctx: null,
+      enabled: true,
+      lastHoverTime: 0,
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      toggle() {
+        this.init();
+        this.enabled = !this.enabled;
+        const btn = document.getElementById('sfx-toggle-btn');
+        const label = document.getElementById('sfx-label');
+        if (this.enabled) {
+          if (btn) btn.classList.remove('sfx-muted');
+          if (label) label.textContent = 'SFX: ON';
+          this.playSealClick();
+          showToast('Chakra SFX Engaged', 'Procedural Web Audio shinobi sound effects active.');
+        } else {
+          if (btn) btn.classList.add('sfx-muted');
+          if (label) label.textContent = 'SFX: MUTE';
+          showToast('Chakra SFX Muted', 'Stealth mode engaged — audio muted.');
+        }
+      },
+
+      // Subtle metallic kunai / cyber-scroll tick on hover (throttled)
+      playKunaiHover() {
+        if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+        const nowMs = performance.now();
+        if (nowMs - this.lastHoverTime < 65) return;
+        this.lastHoverTime = nowMs;
+
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(1450, t);
+        osc.frequency.exponentialRampToValueAtTime(2600, t + 0.032);
+
+        gain.gain.setValueAtTime(0.022, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.038);
+      },
+
+      // Sharp percussive shinobi hand-seal / kunai snap on clicks
+      playSealClick() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, t);
+        osc.frequency.exponentialRampToValueAtTime(115, t + 0.075);
+
+        gain.gain.setValueAtTime(0.11, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.085);
+
+        const ping = this.ctx.createOscillator();
+        const pingGain = this.ctx.createGain();
+        ping.type = 'triangle';
+        ping.frequency.setValueAtTime(1880, t);
+        ping.frequency.exponentialRampToValueAtTime(940, t + 0.055);
+        pingGain.gain.setValueAtTime(0.04, t);
+        pingGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+        ping.connect(pingGain);
+        pingGain.connect(this.ctx.destination);
+        ping.start(t);
+        ping.stop(t + 0.065);
+      },
+
+      // Dramatic rising harmonic sweep + Sharingan eye-spin resonance
+      playSharinganToggle(isSharingan) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const t = this.ctx.currentTime;
+        const baseStart = isSharingan ? 190 : 280;
+        const baseEnd = isSharingan ? 780 : 620;
+
+        [1, 1.5, 2].forEach((mult, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx === 0 ? 'sawtooth' : 'sine';
+          osc.frequency.setValueAtTime(baseStart * mult, t);
+          osc.frequency.exponentialRampToValueAtTime(baseEnd * mult, t + 0.36);
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.055 : 0.035, t + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.44);
+        });
+      },
+
+      // Smooth parchment swoosh + crystalline chime on modal open/close
+      playScrollUnfurl(opening = true) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const t = this.ctx.currentTime;
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.22);
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(opening ? 450 : 1200, t);
+        filter.frequency.exponentialRampToValueAtTime(opening ? 1400 : 400, t + 0.2);
+        filter.Q.value = 2.2;
+
+        const noiseGain = this.ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.09, t);
+        noiseGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(this.ctx.destination);
+        noise.start(t);
+
+        const notes = opening ? [660, 990] : [880, 587];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t + i * 0.06);
+          gain.gain.setValueAtTime(0.05, t + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.06 + 0.24);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t + i * 0.06);
+          osc.stop(t + i * 0.06 + 0.25);
+        });
+      },
+
+      // Mechanical terminal key-click
+      playKeyClick() {
+        if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(340 + Math.random() * 140, t);
+        osc.frequency.exponentialRampToValueAtTime(95, t + 0.025);
+        gain.gain.setValueAtTime(0.028, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.03);
+      },
+
+      // Sonar scan / JS sandbox execution chime
+      playExecuteChime(isError = false) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const t = this.ctx.currentTime;
+        const freqs = isError ? [290, 210] : [587.33, 880, 1174.66];
+        freqs.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = isError ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, t + idx * 0.055);
+          gain.gain.setValueAtTime(0.055, t + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.055 + 0.22);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t + idx * 0.055);
+          osc.stop(t + idx * 0.055 + 0.24);
+        });
+      },
+
+      // Signature Chidori 1,000-Birds electric chirp & thunder crackle
+      playChidoriSurge() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const t = this.ctx.currentTime;
+
+        for (let i = 0; i < 9; i++) {
+          const offset = i * 0.075;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          const fStart = 1800 + Math.random() * 1600;
+          const fEnd = 3400 + Math.random() * 1400;
+          osc.frequency.setValueAtTime(fStart, t + offset);
+          osc.frequency.exponentialRampToValueAtTime(fEnd, t + offset + 0.06);
+
+          gain.gain.setValueAtTime(0.032, t + offset);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + offset + 0.07);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(t + offset);
+          osc.stop(t + offset + 0.075);
+        }
+
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.75);
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.pow(1 - i / bufferSize, 1.8);
+          data[i] = (Math.random() * 2 - 1) * env;
+        }
+
+        const thunder = this.ctx.createBufferSource();
+        thunder.buffer = noiseBuffer;
+
+        const lowpass = this.ctx.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.setValueAtTime(420, t);
+        lowpass.frequency.exponentialRampToValueAtTime(90, t + 0.75);
+
+        const thunderGain = this.ctx.createGain();
+        thunderGain.gain.setValueAtTime(0.18, t);
+        thunderGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+
+        thunder.connect(lowpass);
+        lowpass.connect(thunderGain);
+        thunderGain.connect(this.ctx.destination);
+        thunder.start(t);
+      }
+    };
+
+    function toggleShinobiAudio() {
+      ShinobiAudio.toggle();
+    }
+
+    // Unlock Web Audio smoothly on first user gesture
+    ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, () => ShinobiAudio.init(), { once: true, passive: true });
+    });
+
+    // =====================================================================
+    // 1. HTML ESCAPE & TOAST NOTIFICATION HELPERS
+    // =====================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimeoutId = null;
+    function showToast(title, message) {
+      const toastEl = document.getElementById('toast');
+      if (!toastEl) return;
+      const titleEl = document.getElementById('toast-title');
+      const msgEl = document.getElementById('toast-message');
+      if (titleEl) titleEl.textContent = title || 'Notification';
+      if (msgEl) msgEl.textContent = message || '';
+
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        hideToast();
+      }, 3400);
+    }
+
+    function hideToast() {
+      const toastEl = document.getElementById('toast');
+      if (!toastEl) return;
+      toastEl.classList.add('hidden');
+      toastEl.classList.remove('flex');
+    }
+
+    function copyTextToClipboard(text, titleLabel) {
+      ShinobiAudio.playExecuteChime(false);
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast(titleLabel || 'Copied', text);
+      } catch (err) {
+        showToast('Ready to Copy', text);
+      }
+    }
+
+    // =====================================================================
+    // 2. MOBILE NAVIGATION & SHARINGAN MODE TOGGLE
+    // =====================================================================
+    function toggleMobileMenu() {
+      ShinobiAudio.playSealClick();
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function toggleSharinganMode(forceMode) {
+      const htmlEl = document.documentElement;
+      const currentMode = htmlEl.getAttribute('data-shinobi-mode') || 'chidori';
+      const nextMode = forceMode || (currentMode === 'chidori' ? 'sharingan' : 'chidori');
+      htmlEl.setAttribute('data-shinobi-mode', nextMode);
+
+      ShinobiAudio.playSharinganToggle(nextMode === 'sharingan');
+
+      const labelEl = document.getElementById('sharingan-mode-label');
+      if (nextMode === 'sharingan') {
+        if (labelEl) labelEl.textContent = 'Sharingan Active';
+        showToast('Mangekyō Sharingan Activated', 'Visual acuity & Red Team crimson telemetry engaged.');
+      } else {
+        if (labelEl) labelEl.textContent = 'Chidori Mode';
+        showToast('Chidori Lightning Mode', 'Electric cyan code architecture telemetry engaged.');
+      }
+    }
+
+    // =====================================================================
+    // 3. UNIFIED VIEW SWITCHER ("Full Portfolio View" vs "Introduction Dossier")
+    // =====================================================================
+    function setPortfolioView(mode) {
+      ShinobiAudio.playSealClick();
+      const mainSections = document.querySelectorAll('.portfolio-main-section');
+      const btnFull = document.getElementById('view-btn-full');
+      const btnIntro = document.getElementById('view-btn-intro');
+
+      if (mode === 'intro') {
+        mainSections.forEach(sec => sec.classList.add('hidden'));
+        if (btnIntro) {
+          btnIntro.classList.add('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btnIntro.classList.remove('text-slate-400');
+        }
+        if (btnFull) {
+          btnFull.classList.remove('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btnFull.classList.add('text-slate-400');
+        }
+      } else {
+        mainSections.forEach(sec => sec.classList.remove('hidden'));
+        if (btnFull) {
+          btnFull.classList.add('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btnFull.classList.remove('text-slate-400');
+        }
+        if (btnIntro) {
+          btnIntro.classList.remove('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btnIntro.classList.add('text-slate-400');
+        }
+      }
+    }
+
+    // =====================================================================
+    // 4. INTERACTIVE ANBU SHINOBI TERMINAL
+    // =====================================================================
+    const terminalJutsuMap = {
+      'whoami': `<span class="text-white font-semibold">sawant_shivam_mahendra</span> — Copy Ninja | Full-Stack JS &amp; Ethical Hacker (MIT AOE, Pune)`,
+      'ls jutsu/': `<span class="text-sky-400">lightning-js/</span> (JSE 1 &amp; 2) &nbsp; <span class="text-rose-400">anbu-pentest/</span> (10 Ethical Hacker modules) &nbsp; <span class="text-emerald-400">applied-ai/</span> (4 AI/Data certs)`,
+      'sharingan --scan': `<span class="text-rose-400 font-bold">[SHARINGAN SCAN]</span> 20/20 modules verified • 0 unpatched criticals • 6 official scrolls authenticated.`,
+      'chidori': `<span class="text-sky-400 font-bold">[CHIDORI // 1,000 BIRDS]</span> High-voltage lightning chakra surge unleashed across perimeter!`,
+      'certs --count': `<span class="text-amber-300 font-semibold">6 verified scrolls, 20 curriculum modules mastered</span> (Cisco, JS Institute, MIT AOE, EY &amp; Microsoft)`,
+      'cat mission.txt': `<span class="text-emerald-300">"Build it. Break it. Defend it. — Applying JS, Ethical Hacking &amp; AI to real-world systems."</span>`,
+      'help': `<span class="text-slate-300">Commands: <span class="text-sky-300">whoami</span>, <span class="text-sky-300">ls jutsu/</span>, <span class="text-rose-300">sharingan --scan</span>, <span class="text-sky-300">chidori</span>, <span class="text-amber-300">certs --count</span>, <span class="text-emerald-300">cat mission.txt</span>, <span class="text-slate-400">clear</span></span>`
+    };
+
+    function runTerminalCmd(rawCmd) {
+      const cmd = String(rawCmd || '').trim();
+      if (!cmd) return;
+
+      const log = document.getElementById('terminal-dynamic-log');
+      const body = document.getElementById('terminal-body');
+
+      if (cmd.toLowerCase() === 'clear') {
+        ShinobiAudio.playSealClick();
+        if (log) log.innerHTML = '';
+        return;
+      }
+
+      if (cmd.toLowerCase() === 'sharingan --scan') {
+        toggleSharinganMode('sharingan');
+      } else if (cmd.toLowerCase() === 'chidori') {
+        triggerChidoriSurge();
+      } else {
+        ShinobiAudio.playExecuteChime(!terminalJutsuMap[cmd]);
+      }
+
+      const outputHtml = terminalJutsuMap[cmd] ||
+        `<span class="text-rose-400">zsh: command not found: ${escapeHtml(cmd)}. Type <span class="underline">help</span> for available jutsu.</span>`;
+
+      if (log) {
+        const entry = document.createElement('div');
+        entry.className = 'space-y-1 pt-1 border-t border-slate-800/70';
+        entry.innerHTML = `
+          <p><span class="text-emerald-400">anbu@konoha:~$</span> <span class="text-white">${escapeHtml(cmd)}</span></p>
+          <p class="pl-2">${outputHtml}</p>
+        `;
+        log.appendChild(entry);
+      }
+
+      if (body) {
+        body.scrollTop = body.scrollHeight;
+      }
+    }
+
+    // =====================================================================
+    // 5. JUTSU TRACK FILTER TABS
+    // =====================================================================
+    function filterTrackView(selectedTrack) {
+      ShinobiAudio.playSealClick();
+      const panels = document.querySelectorAll('.track-panel');
+      const buttons = document.querySelectorAll('.track-tab-btn');
+
+      panels.forEach(panel => {
+        const panelTrack = panel.dataset.track;
+        if (selectedTrack === 'all' || panelTrack === selectedTrack) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+
+      buttons.forEach(btn => {
+        const btnTrack = btn.dataset.trackTab || btn.dataset.track;
+        if (btnTrack === selectedTrack) {
+          btn.classList.add('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btn.classList.remove('text-slate-400', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btn.classList.add('text-slate-400', 'hover:text-white');
+        }
+      });
+    }
+
+    // =====================================================================
+    // 6. JSE 1 LIVE RUNTIME SANDBOX (parseQuota)
+    // =====================================================================
+    function parseQuota(rawInput) {
+      const trimmed = String(rawInput).trim();
+      if (trimmed === '') {
+        throw new TypeError('Empty input');
+      }
+      const limit = Number(trimmed);
+      if (Number.isNaN(limit)) {
+        throw new TypeError('Invalid number');
+      }
+      return limit * 2;
+    }
+
+    function executeParseQuota(rawVal) {
+      const inputField = document.getElementById('quota-custom-input');
+      const outputBox = document.getElementById('quota-output');
+      if (inputField) inputField.value = rawVal;
+      if (!outputBox) return;
+
+      try {
+        const result = parseQuota(rawVal);
+        ShinobiAudio.playExecuteChime(false);
+        outputBox.innerHTML = `
+          <span class="text-slate-400">// parseQuota("${escapeHtml(String(rawVal))}")</span>
+          <span class="text-emerald-400 font-bold">⚡ → ${result} (${typeof result})</span>
+        `;
+      } catch (err) {
+        ShinobiAudio.playExecuteChime(true);
+        outputBox.innerHTML = `
+          <span class="text-slate-400">// parseQuota("${escapeHtml(String(rawVal))}")</span>
+          <span class="text-rose-400 font-bold">✕ ${err.name}: "${err.message}"</span>
+        `;
+      }
+    }
+
+    // =====================================================================
+    // 7. RED TEAM (OFFENSE) / BLUE TEAM (DEFENSE) LENS SWITCHER
+    // =====================================================================
+    function setSecurityLens(lens) {
+      ShinobiAudio.playSealClick();
+      const redNotes = document.querySelectorAll('.red-team-note');
+      const blueNotes = document.querySelectorAll('.blue-team-note');
+      const buttons = document.querySelectorAll('.sec-lens-btn');
+
+      redNotes.forEach(el => {
+        if (lens === 'blue') el.classList.add('hidden');
+        else el.classList.remove('hidden');
+      });
+
+      blueNotes.forEach(el => {
+        if (lens === 'red') el.classList.add('hidden');
+        else el.classList.remove('hidden');
+      });
+
+      buttons.forEach(btn => {
+        if (btn.dataset.lens === lens) {
+          btn.classList.add('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btn.classList.remove('text-slate-400', 'hover:text-white');
+        } else {
+          btn.classList.remove('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btn.classList.add('text-slate-400', 'hover:text-white');
+        }
+      });
+    }
+
+    // =====================================================================
+    // 8. VERIFIED CERTIFICATES GALLERY FILTER, LIVE SEARCH & SHARINGAN MODAL
+    // =====================================================================
+    let activeCertCategory = 'all';
+
+    function setCertCategory(category) {
+      ShinobiAudio.playSealClick();
+      activeCertCategory = category;
+      const buttons = document.querySelectorAll('.cert-filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.certFilter === category) {
+          btn.classList.remove('text-slate-400', 'hover:text-white');
+          btn.classList.add('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+        } else {
+          btn.classList.remove('bg-[#1E3A2F]', 'text-emerald-300', 'border', 'border-[#2D5A47]');
+          btn.classList.add('text-slate-400', 'hover:text-white');
+        }
+      });
+
+      applyCertFilters();
+    }
+
+    function applyCertFilters() {
+      const searchInput = document.getElementById('cert-search-input');
+      const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.cert-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        let matchesCat = false;
+        if (activeCertCategory === 'all') {
+          matchesCat = true;
+        } else if (activeCertCategory === 'mit') {
+          matchesCat = card.dataset.certOrg === 'mit';
+        } else {
+          matchesCat = card.dataset.certCategory === activeCertCategory;
+        }
+        const searchableText = (card.dataset.certSearch || '').toLowerCase();
+        const matchesQuery = !query || searchableText.includes(query);
+
+        if (matchesCat && matchesQuery) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      const emptyState = document.getElementById('cert-empty-state');
+      if (emptyState) {
+        if (visibleCount === 0) emptyState.classList.remove('hidden');
+        else emptyState.classList.add('hidden');
+      }
+    }
+
+    const certScrollRegistry = [
+      {
+        title: 'JavaScript Essentials 1',
+        issuer: 'Cisco Networking Academy × JS Institute',
+        date: '27 Jun 2026',
+        certId: '94d16285-c03a-4c66-b9de-bb4731fd6d19',
+        replicaId: 'cert-replica-0'
+      },
+      {
+        title: 'JavaScript Essentials 2',
+        issuer: 'Cisco Networking Academy × JS Institute',
+        date: '27 Jun 2026',
+        certId: 'b62966c3-8b78-4419-b0bf-8cae92281e70',
+        replicaId: 'cert-replica-1'
+      },
+      {
+        title: 'Introduction to Modern AI',
+        issuer: 'Cisco Networking Academy',
+        date: '10 Jun 2026',
+        certId: 'Cisco Verified Student Credential',
+        replicaId: 'cert-replica-2'
+      },
+      {
+        title: 'Data Analytics Essentials',
+        issuer: 'MIT Academy of Engineering, Alandi Pune (Cisco NetAcad)',
+        date: '09 Jun 2026',
+        certId: 'a0a88ac8-6d33-40af-a71d-f3f1502b8c90',
+        replicaId: 'cert-replica-3'
+      },
+      {
+        title: 'Apply AI: Analyze Customer Reviews',
+        issuer: 'MIT Academy of Engineering, Alandi Pune (Cisco NetAcad)',
+        date: '09 Jun 2026',
+        certId: 'f6e8cb02-4790-48e3-885f-a6a9aa61be65',
+        replicaId: 'cert-replica-4'
+      },
+      {
+        title: 'AI Skills Passport',
+        issuer: 'EY & Microsoft',
+        date: '2026 Verified Completion',
+        certId: 'EY & Microsoft Joint Credential',
+        replicaId: 'cert-replica-5'
+      }
+    ];
+
+    function openCertModal(index) {
+      ShinobiAudio.playScrollUnfurl(true);
+      const entry = certScrollRegistry[index] || certScrollRegistry[0];
+      const modal = document.getElementById('cert-modal');
+      const modalBody = document.getElementById('modal-cert-body');
+      const modalTitle = document.getElementById('modal-cert-title');
+      const modalMeta = document.getElementById('modal-cert-meta');
+      const modalCopyBtn = document.getElementById('modal-copy-id-btn');
+
+      if (modalTitle) modalTitle.textContent = entry.title;
+      if (modalMeta) modalMeta.textContent = `${entry.issuer} • ${entry.date} • ID: ${entry.certId}`;
+      if (modalCopyBtn) {
+        modalCopyBtn.onclick = () => copyTextToClipboard(entry.certId, `${entry.title} Credential ID Copied`);
+      }
+
+      if (modalBody) {
+        modalBody.innerHTML = '';
+        let sourceNode = document.getElementById(entry.replicaId);
+        if (!sourceNode) {
+          const allCards = document.querySelectorAll('.cert-card');
+          const targetCard = allCards[index];
+          if (targetCard) {
+            sourceNode = Array.from(targetCard.children).find(
+              el => !el.classList.contains('tilt-sheen')
+            );
+          }
+        }
+        if (sourceNode) {
+          const cloned = sourceNode.cloneNode(true);
+          cloned.removeAttribute('id');
+          modalBody.appendChild(cloned);
+        }
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCertModal() {
+      const modal = document.getElementById('cert-modal');
+      if (modal && !modal.classList.contains('hidden')) {
+        ShinobiAudio.playScrollUnfurl(false);
+      }
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeCertModal();
+      }
+      const tag = (document.activeElement && document.activeElement.tagName) || '';
+      if ((e.key === 'k' || e.key === 'K') && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        triggerChidoriSurge();
+      }
+    });
+
+    // =====================================================================
+    // 9. FULL-SCREEN CHIDORI LIGHTNING / KAMUI DIMENSIONAL WARP SURGE
+    // =====================================================================
+    let surgeActiveUntil = 0;
+    function triggerChidoriSurge() {
+      ShinobiAudio.playChidoriSurge();
+      surgeActiveUntil = performance.now() + 1200;
+
+      const isSharingan = document.documentElement.getAttribute('data-shinobi-mode') === 'sharingan';
+      const flash = document.getElementById('surge-flash');
+      if (flash) {
+        flash.style.backgroundColor = isSharingan ? 'rgba(239, 68, 68, 0.22)' : 'rgba(56, 189, 248, 0.22)';
+        flash.style.opacity = '1';
+        setTimeout(() => { flash.style.opacity = '0'; }, 240);
+      }
+
+      showToast(
+        isSharingan ? 'Kamui Dimensional Warp' : 'Chidori: One Thousand Birds',
+        isSharingan ? 'Space-time Sharingan vortex activated!' : 'High-voltage lightning chakra surge unleashed!'
+      );
+    }
+
+    // =====================================================================
+    // 10. MASTER ANIMATION, CURSOR TRAIL, 3D TILT & SCROLL OBSERVER ENGINE
+    // =====================================================================
+    window.addEventListener('load', () => {
+      // A. Dismiss Konoha Sharingan Boot Overlay after 0.9s
+      setTimeout(() => {
+        const bootEl = document.getElementById('shinobi-boot-overlay');
+        if (bootEl) bootEl.classList.add('boot-complete');
+      }, 880);
+
+      // B. Terminal & Sandbox Keystroke Mechanical Sounds + Enter Key Execution
+      const termInput = document.getElementById('terminal-input');
+      const termBody = document.getElementById('terminal-body');
+      const quotaInput = document.getElementById('quota-custom-input');
+
+      if (termInput) {
+        termInput.addEventListener('keydown', (e) => {
+          ShinobiAudio.playKeyClick();
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            runTerminalCmd(termInput.value);
+            termInput.value = '';
+          }
+        });
+      }
+      if (termBody && termInput) {
+        termBody.addEventListener('click', () => termInput.focus());
+      }
+      if (quotaInput) {
+        quotaInput.addEventListener('keydown', (e) => {
+          ShinobiAudio.playKeyClick();
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            executeParseQuota(quotaInput.value);
+          }
+        });
+      }
+
+      // C. Scroll Progress Chakra Bar
+      const scrollBar = document.getElementById('scroll-chakra-bar');
+      window.addEventListener('scroll', () => {
+        if (!scrollBar) return;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        scrollBar.style.width = pct + '%';
+      }, { passive: true });
+
+      // D. Staggered Scroll Reveals & Animated Stat Counters
+      const revealEls = document.querySelectorAll('.reveal-item');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            const counter = entry.target.querySelector('.stat-counter');
+            if (counter && !counter.dataset.counted) {
+              counter.dataset.counted = 'true';
+              animateCounter(counter, Number(counter.dataset.countTarget || 0));
+            }
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealEls.forEach(el => revealObserver.observe(el));
+
+      function animateCounter(el, target) {
+        const duration = 950;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = target;
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // E. 3D Perspective Holographic Tilt & Specular Sheen on Cards
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 9;
+          const rotateX = ((y / rect.height) - 0.5) * -9;
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+          card.style.setProperty('--sheen-x', `${x}px`);
+          card.style.setProperty('--sheen-y', `${y}px`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // F. Global Hover Sound Delegation for Interactive Elements
+      document.addEventListener('pointerover', (e) => {
+        const interactive = e.target.closest('button, a, .cert-card, .module-card, .pillar-card, input');
+        if (interactive && !interactive.contains(e.relatedTarget)) {
+          ShinobiAudio.playKunaiHover();
+        }
+      });
+
+      // G. Custom Kunai & Sharingan Spring Cursor + Velocity Chakra Trail + Click Shockwaves
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cursorDot = document.getElementById('custom-cursor-dot');
+      const cursorRing = document.getElementById('custom-cursor-ring');
+      const cursorTag = document.getElementById('cursor-context-tag');
+      const trailCanvas = document.getElementById('cursor-trail-canvas');
+      const trailCtx = trailCanvas ? trailCanvas.getContext('2d') : null;
+
+      let mouseX = -200;
+      let mouseY = -200;
+      let prevMouseX = -200;
+      let prevMouseY = -200;
+      let ringX = -200;
+      let ringY = -200;
+      const trailParticles = [];
+      const shockwaves = [];
+
+      function resizeOverlayCanvases() {
+        if (trailCanvas) {
+          trailCanvas.width = window.innerWidth;
+          trailCanvas.height = window.innerHeight;
+        }
+        const surgeCanvas = document.getElementById('surge-canvas');
+        if (surgeCanvas) {
+          surgeCanvas.width = window.innerWidth;
+          surgeCanvas.height = window.innerHeight;
+        }
+      }
+      resizeOverlayCanvases();
+      window.addEventListener('resize', resizeOverlayCanvases);
+
+      if (isFinePointer && cursorDot && cursorRing) {
+        document.body.classList.add('custom-cursor-enabled');
+
+        window.addEventListener('pointermove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          cursorDot.style.transform = `translate3d(${mouseX - 5}px, ${mouseY - 5}px, 0)`;
+
+          const targetInteractive = e.target.closest('[data-cursor-label], button, a, .cert-card, .module-card, .pillar-card, input');
+          if (targetInteractive) {
+            cursorRing.classList.add('cursor-hover');
+            const label = targetInteractive.getAttribute('data-cursor-label') ||
+              (targetInteractive.tagName === 'INPUT' ? 'TYPE' : 'SEAL');
+            if (cursorTag) {
+              cursorTag.textContent = label;
+              cursorTag.classList.add('has-label');
+            }
+          } else {
+            cursorRing.classList.remove('cursor-hover');
+            if (cursorTag) {
+              cursorTag.classList.remove('has-label');
+            }
+          }
+
+          if (!prefersReducedMotion && prevMouseX > 0) {
+            const dx = mouseX - prevMouseX;
+            const dy = mouseY - prevMouseY;
+            const speed = Math.hypot(dx, dy);
+            if (speed > 2.5) {
+              const count = Math.min(3, Math.ceil(speed / 14));
+              for (let i = 0; i < count; i++) {
+                trailParticles.push({
+                  x: mouseX + (Math.random() - 0.5) * 10,
+                  y: mouseY + (Math.random() - 0.5) * 10,
+                  vx: -dx * 0.12 + (Math.random() - 0.5) * 2.4,
+                  vy: -dy * 0.12 + (Math.random() - 0.5) * 2.4,
+                  life: 1.0,
+                  decay: 0.045 + Math.random() * 0.03,
+                  angle: Math.random() * Math.PI * 2,
+                  jagX: (Math.random() - 0.5) * 18,
+                  jagY: (Math.random() - 0.5) * 18
+                });
+              }
+            }
+          }
+          prevMouseX = mouseX;
+          prevMouseY = mouseY;
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', (e) => {
+          if (prefersReducedMotion) return;
+          const forks = [];
+          for (let f = 0; f < 6; f++) {
+            const baseAngle = (Math.PI * 2 * f) / 6 + Math.random() * 0.4;
+            const pts = [{ x: e.clientX, y: e.clientY }];
+            let cx = e.clientX;
+            let cy = e.clientY;
+            for (let s = 0; s < 4; s++) {
+              const dist = 12 + Math.random() * 14;
+              const jitter = (Math.random() - 0.5) * 0.85;
+              cx += Math.cos(baseAngle + jitter) * dist;
+              cy += Math.sin(baseAngle + jitter) * dist;
+              pts.push({ x: cx, y: cy });
+            }
+            forks.push(pts);
+          }
+
+          shockwaves.push({
+            x: e.clientX,
+            y: e.clientY,
+            radius: 6,
+            maxRadius: 68,
+            life: 1.0,
+            forks
+          });
+        }, { passive: true });
+      }
+
+      // H. Multi-Layer Hero Chakra Canvas (Konoha Leaf Petals, Interactive Nodes & Lightning)
+      const chakraCanvas = document.getElementById('chakra-canvas');
+      const chakraCtx = chakraCanvas ? chakraCanvas.getContext('2d') : null;
+      const surgeCanvas = document.getElementById('surge-canvas');
+      const surgeCtx = surgeCanvas ? surgeCanvas.getContext('2d') : null;
+
+      function resizeChakraCanvas() {
+        if (!chakraCanvas || !chakraCanvas.parentElement) return;
+        chakraCanvas.width = chakraCanvas.parentElement.clientWidth;
+        chakraCanvas.height = chakraCanvas.parentElement.clientHeight;
+      }
+      resizeChakraCanvas();
+      window.addEventListener('resize', resizeChakraCanvas);
+
+      const petals = [];
+      const nodes = [];
+      const heroBolts = [];
+
+      if (chakraCanvas && !prefersReducedMotion) {
+        for (let i = 0; i < 22; i++) {
+          petals.push({
+            x: Math.random() * chakraCanvas.width,
+            y: Math.random() * chakraCanvas.height,
+            vx: 0.35 + Math.random() * 0.55,
+            vy: 0.45 + Math.random() * 0.65,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.03,
+            size: 4 + Math.random() * 4
+          });
+        }
+        for (let i = 0; i < 28; i++) {
+          nodes.push({
+            x: Math.random() * chakraCanvas.width,
+            y: Math.random() * chakraCanvas.height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: 1.6 + Math.random() * 1.6
+          });
+        }
+      }
+
+      function spawnHeroBolt() {
+        if (!chakraCanvas || heroBolts.length > 4) return;
+        const startX = Math.random() * chakraCanvas.width;
+        const startY = Math.random() * (chakraCanvas.height * 0.55);
+        const segments = [];
+        let cx = startX;
+        let cy = startY;
+        const steps = 6 + Math.floor(Math.random() * 6);
+        for (let i = 0; i < steps; i++) {
+          cx += (Math.random() - 0.5) * 52;
+          cy += 14 + Math.random() * 24;
+          segments.push({ x: cx, y: cy });
+        }
+        heroBolts.push({ startX, startY, segments, life: 1.0, decay: 0.045 });
+      }
+
+      function masterAnimationLoop(now) {
+        const isSharingan = document.documentElement.getAttribute('data-shinobi-mode') === 'sharingan';
+        const rgb = isSharingan ? '239, 68, 68' : '56, 189, 248';
+
+        // 1. Interpolate Outer Cursor Ring
+        if (isFinePointer && cursorRing) {
+          ringX += (mouseX - ringX) * 0.2;
+          ringY += (mouseY - ringY) * 0.2;
+          const half = cursorRing.offsetWidth / 2;
+          cursorRing.style.transform = `translate3d(${ringX - half}px, ${ringY - half}px, 0)`;
+        }
+
+        // 2. Render Cursor Velocity Chakra Trail & Click Shockwaves
+        if (trailCtx && trailCanvas) {
+          trailCtx.clearRect(0, 0, trailCanvas.width, trailCanvas.height);
+
+          for (let i = trailParticles.length - 1; i >= 0; i--) {
+            const p = trailParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.angle += 0.16;
+            p.life -= p.decay;
+
+            if (p.life <= 0) {
+              trailParticles.splice(i, 1);
+              continue;
+            }
+
+            trailCtx.save();
+            if (isSharingan) {
+              trailCtx.translate(p.x, p.y);
+              trailCtx.rotate(p.angle);
+              trailCtx.fillStyle = `rgba(239, 68, 68, ${p.life * 0.85})`;
+              trailCtx.beginPath();
+              trailCtx.arc(0, 0, 2.8 * p.life, 0, Math.PI * 2);
+              trailCtx.fill();
+            } else {
+              trailCtx.strokeStyle = `rgba(56, 189, 248, ${p.life * 0.85})`;
+              trailCtx.lineWidth = 1.4;
+              trailCtx.beginPath();
+              trailCtx.moveTo(p.x, p.y);
+              trailCtx.lineTo(p.x + p.jagX * 0.5, p.y + p.jagY * 0.5);
+              trailCtx.lineTo(p.x + p.jagX, p.y + p.jagY);
+              trailCtx.stroke();
+            }
+            trailCtx.restore();
+          }
+
+          for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.radius += (sw.maxRadius - sw.radius) * 0.14;
+            sw.life -= 0.045;
+            if (sw.life <= 0) {
+              shockwaves.splice(i, 1);
+              continue;
+            }
+
+            trailCtx.beginPath();
+            trailCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+            trailCtx.strokeStyle = `rgba(${rgb}, ${sw.life * 0.7})`;
+            trailCtx.lineWidth = 1.8;
+            trailCtx.stroke();
+
+            sw.forks.forEach(pts => {
+              trailCtx.beginPath();
+              trailCtx.moveTo(pts[0].x, pts[0].y);
+              for (let k = 1; k < pts.length; k++) {
+                trailCtx.lineTo(pts[k].x, pts[k].y);
+              }
+              trailCtx.strokeStyle = `rgba(${rgb}, ${sw.life * 0.85})`;
+              trailCtx.lineWidth = 1.3;
+              trailCtx.stroke();
+            });
+          }
+        }
+
+        // 3. Render Multi-Layer Hero Chakra Canvas
+        if (chakraCtx && chakraCanvas && !prefersReducedMotion) {
+          chakraCtx.clearRect(0, 0, chakraCanvas.width, chakraCanvas.height);
+
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > chakraCanvas.width) n.vx *= -1;
+            if (n.y < 0 || n.y > chakraCanvas.height) n.vy *= -1;
+
+            chakraCtx.fillStyle = `rgba(${rgb}, 0.45)`;
+            chakraCtx.beginPath();
+            chakraCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            chakraCtx.fill();
+
+            const distMouse = Math.hypot(n.x - mouseX, n.y - (mouseY + window.scrollY));
+            if (distMouse < 165) {
+              chakraCtx.strokeStyle = `rgba(${rgb}, ${(1 - distMouse / 165) * 0.35})`;
+              chakraCtx.lineWidth = 1;
+              chakraCtx.beginPath();
+              chakraCtx.moveTo(n.x, n.y);
+              chakraCtx.lineTo(mouseX, mouseY + window.scrollY);
+              chakraCtx.stroke();
+            }
+          }
+
+          petals.forEach(pt => {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            pt.rot += pt.vRot;
+            if (pt.x > chakraCanvas.width + 20) pt.x = -10;
+            if (pt.y > chakraCanvas.height + 20) {
+              pt.y = -10;
+              pt.x = Math.random() * chakraCanvas.width;
+            }
+
+            chakraCtx.save();
+            chakraCtx.translate(pt.x, pt.y);
+            chakraCtx.rotate(pt.rot);
+            chakraCtx.fillStyle = isSharingan ? 'rgba(239, 68, 68, 0.28)' : 'rgba(52, 211, 153, 0.28)';
+            chakraCtx.beginPath();
+            chakraCtx.ellipse(0, 0, pt.size, pt.size * 0.48, 0, 0, Math.PI * 2);
+            chakraCtx.fill();
+            chakraCtx.restore();
+          });
+
+          if (Math.random() < 0.04) spawnHeroBolt();
+          for (let i = heroBolts.length - 1; i >= 0; i--) {
+            const b = heroBolts[i];
+            chakraCtx.beginPath();
+            chakraCtx.moveTo(b.startX, b.startY);
+            b.segments.forEach(s => chakraCtx.lineTo(s.x, s.y));
+            chakraCtx.strokeStyle = `rgba(${rgb}, ${b.life * 0.5})`;
+            chakraCtx.lineWidth = 1.4;
+            chakraCtx.stroke();
+            b.life -= b.decay;
+            if (b.life <= 0) heroBolts.splice(i, 1);
+          }
+        }
+
+        // 4. Full-Screen Chidori / Kamui Surge Storm (1.2s when triggered)
+        if (surgeCtx && surgeCanvas) {
+          surgeCtx.clearRect(0, 0, surgeCanvas.width, surgeCanvas.height);
+          if (now < surgeActiveUntil && !prefersReducedMotion) {
+            const remaining = (surgeActiveUntil - now) / 1200;
+            if (isSharingan) {
+              const cx = surgeCanvas.width / 2;
+              const cy = surgeCanvas.height / 2;
+              for (let r = 0; r < 6; r++) {
+                surgeCtx.save();
+                surgeCtx.translate(cx, cy);
+                surgeCtx.rotate(now * 0.008 + r * 0.9);
+                surgeCtx.strokeStyle = `rgba(239, 68, 68, ${remaining * 0.55})`;
+                surgeCtx.lineWidth = 2.5;
+                surgeCtx.beginPath();
+                surgeCtx.arc(0, 0, 60 + r * 65 * remaining, 0, Math.PI * 1.4);
+                surgeCtx.stroke();
+                surgeCtx.restore();
+              }
+            } else {
+              for (let b = 0; b < 5; b++) {
+                let lx = Math.random() * surgeCanvas.width;
+                let ly = 0;
+                surgeCtx.beginPath();
+                surgeCtx.moveTo(lx, ly);
+                for (let s = 0; s < 10; s++) {
+                  lx += (Math.random() - 0.5) * 110;
+                  ly += surgeCanvas.height / 9;
+                  surgeCtx.lineTo(lx, ly);
+                }
+                surgeCtx.strokeStyle = `rgba(56, 189, 248, ${remaining * 0.78})`;
+                surgeCtx.lineWidth = 2.2;
+                surgeCtx.shadowBlur = 16;
+                surgeCtx.shadowColor = '#38BDF8';
+                surgeCtx.stroke();
+                surgeCtx.shadowBlur = 0;
+              }
+            }
+          }
+        }
+
+        requestAnimationFrame(masterAnimationLoop);
+      }
+
+      requestAnimationFrame(masterAnimationLoop);
+    });
+  </script>
+</body>
+</html>
