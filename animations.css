@@ -1,0 +1,124 @@
+/* ==========================================================================
+   css/animations.css
+   Keyframe Animations, 3D Holographic Card Tilt & Staggered Scroll Reveals
+   ========================================================================== */
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinFast {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes chakraPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+
+@keyframes bootIrisSpin {
+  0% { transform: scale(0.4) rotate(-180deg); opacity: 0; }
+  55% { transform: scale(1.06) rotate(140deg); opacity: 1; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+@keyframes eqDance {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+/* Cursor & Sharingan Spin Helpers */
+.cursor-ring-svg {
+  animation: spinSlow 9s linear infinite;
+  transform-origin: center;
+}
+
+#custom-cursor-ring.cursor-hover .cursor-ring-svg {
+  animation: spinFast 2.2s linear infinite;
+}
+
+.sharingan-spin {
+  animation: spinSlow 7s linear infinite;
+  transform-origin: center;
+}
+
+.chakra-pulse {
+  animation: chakraPulse 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.boot-iris-svg {
+  animation: bootIrisSpin 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Audio Equalizer Bars */
+.sfx-eq-bar {
+  width: 2.5px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: var(--chakra-primary);
+  transform-origin: bottom;
+  animation: eqDance 0.75s ease-in-out infinite;
+}
+
+.sfx-muted .sfx-eq-bar {
+  animation: none !important;
+  transform: scaleY(0.25) !important;
+  background-color: #64748B !important;
+}
+
+/* 3D Perspective Holographic Tilt & Specular Sheen */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.tilt-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 255, 255, 0.13),
+    transparent 65%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 20;
+}
+
+.tilt-card:hover .tilt-sheen {
+  opacity: 1;
+}
+
+/* Staggered Scroll Reveal Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Kakashi Orbiting Chakra Rings */
+.kakashi-orbit-cw {
+  transform-origin: 60px 60px;
+  animation: spinSlow 14s linear infinite;
+}
+
+.kakashi-orbit-ccw {
+  transform-origin: 60px 60px;
+  animation: spinFast 10s linear infinite;
+}

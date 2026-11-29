@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-shinobi-mode="chidori" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sawant Shivam Mahendra | Copy Ninja — Code Craft &amp; Cyber Defense</title>
+  <meta name="description" content="Portfolio of Sawant Shivam Mahendra — JavaScript Essentials 1 & 2, Ethical Hacker, and Applied AI & Data Credentials from Cisco Networking Academy, MIT AOE, EY & Microsoft." />
+
+  <!-- Tailwind CSS CDN with Automatic Fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body class="antialiased selection:bg-rose-600 selection:text-white">
+
+  <!-- 0A. KONOHA ANBU / SHARINGAN IRIS BOOT INTRO -->
+  <div id="shinobi-boot-overlay" class="no-print" aria-hidden="true">
+    <svg width="88" height="88" viewBox="0 0 36 36" class="boot-iris-svg drop-shadow-[0_0_24px_rgba(239,68,68,0.85)]">
+      <circle cx="18" cy="18" r="16" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.2"/>
+      <circle cx="18" cy="18" r="10.5" fill="none" stroke="#0B0F17" stroke-width="1.4"/>
+      <circle cx="18" cy="7.5" r="2.3" fill="#0B0F17"/>
+      <circle cx="27.1" cy="23.2" r="2.3" fill="#0B0F17"/>
+      <circle cx="8.9" cy="23.2" r="2.3" fill="#0B0F17"/>
+      <circle cx="18" cy="18" r="3.6" fill="#0B0F17"/>
+      <circle cx="16.7" cy="16.7" r="1" fill="#FFFFFF"/>
+    </svg>
+    <div class="text-center space-y-1">
+      <p class="font-mono text-xs tracking-[0.28em] uppercase text-sky-400">ANBU // KONOHAGAKURE</p>
+      <p class="font-cinzel text-sm font-bold tracking-widest text-slate-200">INITIALIZING COPY NINJA PROTOCOL</p>
+    </div>
+  </div>
+  <script>
+    setTimeout(function () {
+      var bootEl = document.getElementById('shinobi-boot-overlay');
+      if (bootEl) bootEl.classList.add('boot-complete');
+    }, 950);
+  </script>
+
+  <!-- 0B. CHIDORI / KAMUI SURGE & CUSTOM KUNAI CURSOR OVERLAYS -->
+  <div id="surge-flash" class="no-print fixed inset-0 z-[8500] pointer-events-none opacity-0 transition-opacity duration-200 bg-sky-400/20"></div>
+  <canvas id="surge-canvas" class="no-print fixed inset-0 z-[8501] pointer-events-none w-full h-full"></canvas>
+  <canvas id="cursor-trail-canvas" class="no-print fixed inset-0 z-[9990] pointer-events-none w-full h-full"></canvas>
+
+  <div id="custom-cursor-ring" class="no-print">
+    <svg viewBox="0 0 48 48" class="w-full h-full cursor-ring-svg">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="var(--chakra-primary)" stroke-width="1.4" stroke-dasharray="10 6" opacity="0.85"/>
+      <circle cx="24" cy="24" r="14" fill="none" stroke="var(--chakra-primary)" stroke-width="0.8" opacity="0.4"/>
+      <circle cx="24" cy="4" r="2.4" fill="var(--chakra-primary)"/>
+      <circle cx="41.3" cy="34" r="2.4" fill="var(--chakra-primary)"/>
+      <circle cx="6.7" cy="34" r="2.4" fill="var(--chakra-primary)"/>
+    </svg>
+    <span id="cursor-context-tag"></span>
+  </div>
+
+  <div id="custom-cursor-dot" class="no-print">
+    <svg viewBox="0 0 16 16" class="w-full h-full drop-shadow-[0_0_6px_var(--chakra-primary)]">
+      <polygon points="8,0 13,8 8,16 3,8" fill="var(--chakra-primary)" stroke="#FFFFFF" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="no-print hidden fixed bottom-6 right-6 z-[9500] items-center gap-3.5 px-5 py-3.5 rounded-2xl bg-[#111827]/95 border border-slate-700/90 shadow-2xl backdrop-blur-md max-w-sm">
+    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-bolt text-emerald-400"></i>
+    </div>
+    <div class="min-w-0 flex-grow">
+      <p id="toast-title" class="font-mono text-xs font-bold uppercase tracking-wider text-white">Notification</p>
+      <p id="toast-message" class="text-xs text-slate-300 truncate mt-0.5">Action completed</p>
+    </div>
+    <button type="button" onclick="hideToast()" aria-label="Close Toast" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <!-- TOP NAVIGATION: KONOHAGAKURE METALLIC FOREHEAD PROTECTOR -->
+  <header class="no-print sticky top-0 z-40 forehead-protector-bar relative">
+    <div id="scroll-chakra-bar"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#dossier" data-cursor-label="HOME" onclick="setPortfolioView('full')" class="flex items-center gap-3 group shrink-0">
+        <div class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 text-slate-950 border border-slate-200 shadow-inner">
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4C7.5 4 4 7.5 4 12C4 16.5 7.5 20 12 20C15.5 20 18.2 17.5 18.2 14.2C18.2 11.4 16 9.2 13.2 9.2C11 9.2 9.2 11 9.2 13.2C9.2 14.8 10.5 16.1 12.1 16.1"/>
+            <path d="M4 12L2 14.5"/>
+            <path d="M17.5 6.5L21 4L19.5 8"/>
+          </svg>
+          <span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>
+        </div>
+        <div class="hidden sm:block">
+          <p class="font-cinzel text-sm font-extrabold tracking-wider text-white leading-none">SHIVAM SAWANT</p>
+          <p class="font-mono text-[10px] tracking-[0.2em] uppercase chakra-text mt-1">COPY NINJA // CYBER &amp; CODE</p>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-1 text-sm font-medium text-slate-300">
+        <a href="#dossier" data-cursor-label="DOSSIER" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Dossier</a>
+        <a href="#introduction" data-cursor-label="ETHOS" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Introduction</a>
+        <a href="#jutsu-scrolls" data-cursor-label="JUTSU" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Jutsu Scrolls</a>
+        <a href="#certificates" data-cursor-label="SCROLLS" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors flex items-center gap-1.5">
+          <span>6 Certificates</span>
+          <span class="font-mono text-[11px] bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] px-1.5 py-0.5 rounded-md">6</span>
+        </a>
+        <a href="#missions" data-cursor-label="MISSIONS" onclick="setPortfolioView('full')" class="px-3 py-2 rounded-xl hover:text-white hover:bg-white/5 transition-colors">Internships</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="sfx-toggle-btn" data-cursor-label="AUDIO" onclick="toggleShinobiAudio()" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700/90 text-xs font-mono font-semibold text-slate-100 transition-all cursor-pointer">
+          <span id="sfx-eq-bars" class="flex items-end gap-[2px] h-3" aria-hidden="true">
+            <span class="sfx-eq-bar" style="animation-delay:0ms"></span>
+            <span class="sfx-eq-bar" style="animation-delay:180ms"></span>
+            <span class="sfx-eq-bar" style="animation-delay:340ms"></span>
+            <span class="sfx-eq-bar" style="animation-delay:120ms"></span>
+          </span>
+          <span id="sfx-label" class="hidden sm:inline">SFX: ON</span>
+        </button>
+
+        <button type="button" data-cursor-label="CHIDORI" onclick="triggerChidoriSurge()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-xs font-mono font-bold text-sky-300 transition-all cursor-pointer">
+          <i class="fa-solid fa-bolt text-sky-400"></i>
+          <span class="hidden md:inline">Chidori</span>
+        </button>
+
+        <button type="button" id="sharingan-toggle-btn" data-cursor-label="SHARINGAN" onclick="toggleSharinganMode()" class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700/90 text-xs font-mono font-semibold text-slate-100 transition-all cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 36 36" class="sharingan-spin shrink-0">
+            <circle cx="18" cy="18" r="15" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="9.5" fill="none" stroke="#0B0F17" stroke-width="1.4"/>
+            <circle cx="18" cy="8.5" r="2.1" fill="#0B0F17"/>
+            <circle cx="26.2" cy="22.8" r="2.1" fill="#0B0F17"/>
+            <circle cx="9.8" cy="22.8" r="2.1" fill="#0B0F17"/>
+            <circle cx="18" cy="18" r="3.2" fill="#0B0F17"/>
+          </svg>
+          <span id="sharingan-mode-label" class="hidden sm:inline">Chidori Mode</span>
+        </button>
+
+        <button type="button" data-cursor-label="COPY" onclick="copyTextToClipboard('sawantshivam1812@gmail.com', 'Shinobi Comms Email Copied')" class="hidden 2xl:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#1E3A2F] hover:bg-[#2D5A47] border border-[#2D5A47] text-xs font-mono font-medium text-emerald-200 transition-all cursor-pointer">
+          <i class="fa-regular fa-envelope text-emerald-400"></i>
+          <span>sawantshivam1812@gmail.com</span>
+        </button>
+
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-[#161F30] border border-slate-700 text-slate-200 hover:text-white cursor-pointer">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#111827] border-b border-slate-800 px-4 py-3 space-y-1">
+      <a href="#dossier" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">Dossier &amp; Terminal</a>
+      <a href="#introduction" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">Shinobi Introduction</a>
+      <a href="#jutsu-scrolls" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">Jutsu Scrolls (20 Modules)</a>
+      <a href="#certificates" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-emerald-300 font-semibold hover:bg-slate-800">6 Verified Certificates</a>
+      <a href="#missions" onclick="setPortfolioView('full'); toggleMobileMenu()" class="block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-slate-800">National Internship Portal</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO & LIVE ANBU SHINOBI TERMINAL -->
+  <section id="dossier" class="anbu-tactical-grid relative pt-12 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-800/90 overflow-hidden">
+    <canvas id="chakra-canvas" class="no-print absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1E3A2F]/80 border border-[#2D5A47] text-emerald-300 font-mono text-xs tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>ANBU DIVISION // SAWANT SHIVAM MAHENDRA</span>
+          </div>
+
+          <h1 class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+            Code Craft &amp; <br />
+            <span class="chakra-text">Cyber Defense.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+            Guided by the <strong class="text-white">Copy Ninja</strong> ethos—<span class="chakra-text font-semibold">Observe, Analyze, Replicate, and Defend</span>. Certified across <strong class="text-white">JavaScript Essentials 1 &amp; 2</strong>, <strong class="text-white">Ethical Hacking</strong>, and <strong class="text-white">Applied AI &amp; Data Analytics</strong> through <span class="text-emerald-300 font-medium">Cisco Networking Academy, MIT AOE Pune, EY &amp; Microsoft</span>.
+          </p>
+
+          <div class="no-print flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#certificates" data-cursor-label="INSPECT" onclick="setPortfolioView('full')" class="chakra-btn-primary inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-slate-950 font-bold text-sm sm:text-base">
+              <i class="fa-solid fa-scroll"></i>
+              <span>Inspect 6 Verified Certificates</span>
+            </a>
+            <button type="button" data-cursor-label="SURGE" onclick="triggerChidoriSurge()" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-200 font-bold text-sm sm:text-base transition-all cursor-pointer">
+              <i class="fa-solid fa-bolt text-sky-400"></i>
+              <span>Chidori / Kamui Surge</span>
+            </button>
+            <a href="#js-sandbox" data-cursor-label="EXECUTE" onclick="setPortfolioView('full')" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700 text-slate-100 font-semibold text-sm sm:text-base transition-all">
+              <i class="fa-solid fa-terminal text-emerald-400"></i>
+              <span>JS Sandbox</span>
+            </a>
+            <a href="#introduction" data-cursor-label="ETHOS" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#1E3A2F]/80 hover:bg-[#2D5A47] border border-[#2D5A47] text-emerald-200 font-semibold text-sm sm:text-base transition-all">
+              <i class="fa-solid fa-user-ninja"></i>
+              <span>Introduction Dossier</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-5">
+          <div class="tilt-card rounded-2xl bg-[#111827]/95 border border-slate-700/80 chakra-card-glow p-4 sm:p-5 flex items-center gap-4">
+            <div class="tilt-sheen"></div>
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-[#0B0F17] border border-slate-700/90 flex items-center justify-center shrink-0 relative overflow-hidden">
+              <svg width="104" height="104" viewBox="0 0 120 120" fill="none">
+                <defs>
+                  <radialGradient id="kakashiAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#0B0F17" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="60" cy="60" r="54" stroke="var(--chakra-primary)" stroke-width="1" stroke-dasharray="14 8" opacity="0.55" class="kakashi-orbit-cw"/>
+                <circle cx="60" cy="60" r="47" stroke="#34D399" stroke-width="0.9" stroke-dasharray="6 10" opacity="0.45" class="kakashi-orbit-ccw"/>
+                <circle cx="60" cy="60" r="50" fill="url(#kakashiAura)" class="chakra-pulse"/>
+                <path d="M26 54C20 42 23 26 35 20C32 13 42 7 52 12C57 5 70 5 76 13C86 9 96 16 92 27C102 31 103 44 95 54L88 62H32L26 54Z" fill="#E2E8F0"/>
+                <path d="M34 48C30 38 35 24 47 20C55 13 69 14 77 22C87 24 92 36 86 48H34Z" fill="#CBD5E1"/>
+                <path d="M31 46L89 56L87 67L29 57L31 46Z" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+                <rect x="44" y="47" width="32" height="13" rx="3" transform="rotate(9.5 44 47)" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1"/>
+                <ellipse cx="44" cy="68" rx="6" ry="3.5" fill="#F8FAFC"/>
+                <circle cx="44" cy="68" r="2.3" fill="#0F172A"/>
+                <ellipse cx="75" cy="71" rx="6.5" ry="4" fill="#FEE2E2"/>
+                <circle cx="75" cy="71" r="3.4" fill="#DC2626"/>
+                <circle cx="75" cy="71" r="1.4" fill="#090D16"/>
+                <line x1="75" y1="62" x2="75" y2="81" stroke="#64748B" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M32 74C46 77 74 77 88 74L84 96C68 103 52 103 36 96L32 74Z" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+                <path d="M22 114C26 98 38 93 60 93C82 93 94 98 98 114H22Z" fill="#1E3A2F" stroke="#2D5A47" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold">RANK: JONIN // ANBU</span>
+              </div>
+              <h2 class="font-cinzel text-base sm:text-lg font-bold text-white leading-snug">The Copy Ninja Dossier</h2>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                "Build it. Break it. Defend it." — Replicating resilient JS architectures &amp; neutralizing cyber threats.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#0D121B] border border-slate-700/90 shadow-2xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-[#161F30] border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 font-mono text-xs text-slate-300">anbu@konoha-cyber:~</span>
+              </div>
+              <span class="font-mono text-[11px] chakra-text">zsh • interactive</span>
+            </div>
+
+            <div id="terminal-body" class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] space-y-2.5 max-h-60 overflow-y-auto text-slate-200">
+              <div>
+                <p><span class="text-emerald-400">anbu@konoha:~$</span> <span class="text-white">whoami</span></p>
+                <p class="pl-2 text-slate-300">sawant_shivam_mahendra — Copy Ninja | Full-Stack JS &amp; Ethical Hacker</p>
+              </div>
+              <div>
+                <p><span class="text-emerald-400">anbu@konoha:~$</span> <span class="text-white">ls jutsu/</span></p>
+                <p class="pl-2"><span class="text-sky-400">lightning-js/</span> &nbsp; <span class="text-rose-400">anbu-pentest/</span> &nbsp; <span class="text-emerald-400">applied-ai/</span></p>
+              </div>
+              <div>
+                <p><span class="text-emerald-400">anbu@konoha:~$</span> <span class="text-white">certs --count</span></p>
+                <p class="pl-2 text-amber-300">6 verified scrolls, 20 curriculum modules mastered</p>
+              </div>
+              <div id="terminal-dynamic-log" class="space-y-2"></div>
+              <div class="flex items-center gap-2 pt-1">
+                <span class="text-emerald-400 shrink-0">anbu@konoha:~$</span>
+                <input id="terminal-input" type="text" placeholder="Type 'help', 'sharingan --scan', or 'chidori'..." aria-label="ANBU Terminal Command Input" class="w-full bg-transparent text-white placeholder-slate-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="no-print px-4 py-2.5 bg-[#0B0F17] border-t border-slate-800/90 flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-mono text-slate-400 mr-1">Jutsu:</span>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('whoami')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-slate-200 font-mono text-[11px] border border-slate-700 transition cursor-pointer">whoami</button>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('ls jutsu/')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-sky-300 font-mono text-[11px] border border-slate-700 transition cursor-pointer">ls jutsu/</button>
+              <button type="button" data-cursor-label="SCAN" onclick="runTerminalCmd('sharingan --scan')" class="px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 font-mono text-[11px] border border-rose-700/60 transition cursor-pointer">sharingan --scan</button>
+              <button type="button" data-cursor-label="SURGE" onclick="runTerminalCmd('chidori')" class="px-2.5 py-1 rounded-lg bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 font-mono text-[11px] border border-sky-700/60 transition cursor-pointer">chidori</button>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('certs --count')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-amber-300 font-mono text-[11px] border border-slate-700 transition cursor-pointer">certs --count</button>
+              <button type="button" data-cursor-label="RUN" onclick="runTerminalCmd('cat mission.txt')" class="px-2.5 py-1 rounded-lg bg-[#161F30] hover:bg-slate-800 text-emerald-300 font-mono text-[11px] border border-slate-700 transition cursor-pointer">cat mission.txt</button>
+              <button type="button" data-cursor-label="CLEAR" onclick="runTerminalCmd('clear')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 font-mono text-[11px] border border-slate-800 transition cursor-pointer">clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AT-A-GLANCE SHINOBI METRICS BAR -->
+      <div class="mt-14 pt-10 border-t border-slate-800/80">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-emerald-500/50 p-6 transition-all" style="--reveal-delay:0ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Credential Vault</span>
+              <i class="fa-solid fa-scroll text-emerald-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="6">6</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Verified Certificates</p>
+            <p class="text-xs text-slate-400 mt-1">Cisco, JS Institute, MIT AOE, EY &amp; Microsoft</p>
+          </div>
+
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-sky-500/50 p-6 transition-all" style="--reveal-delay:90ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Training Scrolls</span>
+              <i class="fa-solid fa-layer-group text-sky-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="20">20</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Curriculum Modules</p>
+            <p class="text-xs text-slate-400 mt-1">6 JSE 1 + 4 JSE 2 + 10 Ethical Hacker</p>
+          </div>
+
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-rose-500/50 p-6 transition-all" style="--reveal-delay:180ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-rose-400">Specializations</span>
+              <i class="fa-solid fa-shield-halved text-rose-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="3">3</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Master Tracks</p>
+            <p class="text-xs text-slate-400 mt-1">Lightning JS, Shadow Prototypes &amp; Ethical Hacking</p>
+          </div>
+
+          <div class="reveal-item tilt-card rounded-2xl bg-[#111827]/90 border border-slate-800 hover:border-amber-500/50 p-6 transition-all" style="--reveal-delay:270ms">
+            <div class="tilt-sheen"></div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs uppercase tracking-wider text-amber-400">Field Deployment</span>
+              <i class="fa-solid fa-briefcase text-amber-400"></i>
+            </div>
+            <p class="font-cinzel text-4xl font-extrabold text-white stat-counter" data-count-target="2">2</p>
+            <p class="text-sm font-bold text-slate-100 mt-1.5">Active Internships</p>
+            <p class="text-xs text-slate-400 mt-1">Cisco Virtual 2026 &amp; AI/IBM Cloud SkillsBuild</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SHINOBI INTRODUCTION & PHILOSOPHY -->
+  <section id="introduction" class="py-16 sm:py-24 bg-[#111827]/70 border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">SHINOBI DOSSIER // INTRODUCTION</p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">The Copy Ninja Engineering Ethos</h2>
+          <p class="text-slate-300 text-base leading-relaxed">
+            Like Kakashi Hatake mastering over a thousand techniques through disciplined observation, my engineering workflow unites <strong class="text-white">strict JavaScript software craftsmanship</strong>, <strong class="text-white">methodological penetration testing</strong>, and <strong class="text-white">applied AI analytics</strong>.
+          </p>
+        </div>
+
+        <div class="no-print inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#0B0F17] border border-slate-800 self-start lg:self-auto">
+          <button type="button" id="view-btn-full" data-cursor-label="FULL" onclick="setPortfolioView('full')" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer">Full Portfolio View</button>
+          <button type="button" id="view-btn-intro" data-cursor-label="FOCUS" onclick="setPortfolioView('intro')" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">Introduction Dossier Focus</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/60 p-6 transition-all group" style="--reveal-delay:0ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-lg">01 // OBSERVE</span>
+            <i class="fa-solid fa-eye text-sky-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Recon &amp; Auditing</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Gathering system intelligence, validating strict data types, and extracting insights from customer and telemetry datasets.</p>
+        </div>
+
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-emerald-500/60 p-6 transition-all group" style="--reveal-delay:90ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">02 // ANALYZE</span>
+            <i class="fa-solid fa-brain text-emerald-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Threat &amp; Data Modeling</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Deepening mastery of JavaScript objects, prototype chains, closures, native Set/Map structures, and large language models.</p>
+        </div>
+
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-amber-500/60 p-6 transition-all group" style="--reveal-delay:180ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">03 // BUILD</span>
+            <i class="fa-solid fa-code text-amber-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Resilient JS Architecture</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Replicating proven architectural patterns into deterministic, modular, exception-safe, and unit-tested software.</p>
+        </div>
+
+        <div class="pillar-card tilt-card reveal-item rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/60 p-6 transition-all group" style="--reveal-delay:270ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1 rounded-lg">04 // DEFEND</span>
+            <i class="fa-solid fa-shield-halved text-rose-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+          <h4 class="font-display text-xl font-bold text-white mb-2">Blue-Team &amp; AI Defense</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">Anticipating vulnerabilities across wired/wireless networks, web applications, cloud, and IoT before adversaries strike.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. JUTSU & SKILL SCROLLS (ALL 3 COURSES & 20 MODULES) -->
+  <section id="jutsu-scrolls" class="portfolio-main-section py-16 sm:py-24 border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] chakra-text">CURRICULUM ARCHITECTURE // 20 MODULES MASTERED</p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">Jutsu &amp; Technical Skill Scrolls</h2>
+          <p class="text-slate-300 text-base">Filter across my three core Cisco Networking Academy &amp; JS Institute mastery tracks—complete with an executable JavaScript sandbox and a Red/Blue Team penetration matrix.</p>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-1.5 bg-[#111827] p-1.5 rounded-2xl border border-slate-800 self-start lg:self-auto">
+          <button type="button" data-track-tab="all" onclick="filterTrackView('all')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer">All Tracks (20)</button>
+          <button type="button" data-track-tab="jse1" onclick="filterTrackView('jse1')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">Track 01: JSE 1 (6)</button>
+          <button type="button" data-track-tab="jse2" onclick="filterTrackView('jse2')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">Track 02: JSE 2 (4)</button>
+          <button type="button" data-track-tab="hacker" onclick="filterTrackView('hacker')" class="track-tab-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">Track 03: Ethical Hacker (10)</button>
+        </div>
+      </div>
+
+      <div class="space-y-12">
+        <!-- TRACK 01: JAVASCRIPT ESSENTIALS 1 -->
+        <article data-track="jse1" class="track-panel rounded-3xl bg-[#111827] border border-slate-800 overflow-hidden shadow-2xl">
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-[#161F30] to-[#111827] border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-300">TRACK 01 // LIGHTNING JS</span>
+                <span class="font-mono text-xs text-slate-400">JS Institute &amp; Cisco Networking Academy</span>
+              </div>
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-white">JavaScript Essentials 1</h3>
+              <p class="text-sm text-slate-300">Algorithmic thinking, strict primitive typing, deterministic control structures, and runtime exception debugging.</p>
+            </div>
+            <a href="#certificates" data-cursor-label="CERT" class="no-print inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-mono text-xs font-semibold shrink-0 transition">
+              <i class="fa-solid fa-certificate"></i>
+              <span>Certified 27 Jun 2026</span>
+            </a>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-8">
+            <div>
+              <h4 class="font-mono text-xs uppercase tracking-widest text-slate-400 mb-4">Six-Module Engineering Roadmap</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M01</span><i class="fa-solid fa-terminal text-sky-400 text-sm"></i></div>
+                  <h5 class="font-bold text-white text-base">Introduction to JavaScript and Computer Programming</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Engine execution fundamentals, client/server runtimes, and program structure.</p>
+                </div>
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M02</span><i class="fa-solid fa-right-left text-sky-400 text-sm"></i></div>
+                  <h5 class="font-bold text-white text-base">Variables, Data Types, Type Casting, and Comments</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Block scoping (<code class="text-sky-300">let</code>/<code class="text-sky-300">const</code>), primitives, and explicit type conversions.</p>
+                </div>
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M03</span><i class="fa-solid fa-calculator text-sky-400 text-sm"></i></div>
+                  <h5 class="font-bold text-white text-base">Operators and User Interaction</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Arithmetic, logical, comparison expressions, and interactive input/output handling.</p>
+                </div>
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M04</span><i class="fa-solid fa-code-branch text-sky-400 text-sm"></i></div>
+                  <h5 class="font-bold text-white text-base">Control Flow – Conditional Execution and Loops</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Deterministic branching (<code class="text-sky-300">if/switch</code>) and iterative loop algorithms.</p>
+                </div>
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-0.5 rounded">M05</span><i class="fa-solid fa-puzzle-piece text-sky-400 text-sm"></i></div>
+                  <h5 class="font-bold text-white text-base">Functions</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Modular decomposition, pure parameters, return pipelines, and arrow expressions.</p>
+                </div>
+                <div class="module-card tilt-card p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/50 transition">
+                  <div class="tilt-sheen"></div>
+                  <div class="flex items-center justify-between mb-2.5"><span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2.5 py-0.5 rounded">M06</span><i class="fa-solid fa-bug text-rose-400 text-sm"></i></div>
+                  <h5 class="font-bold text-white text-base">Errors, Exceptions, Debugging, and Troubleshooting</h5>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-1.5">Catching runtime faults with <code class="text-rose-300">try/catch</code>, stack trace inspection, and fault isolation.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live JSE 1 Runtime Sandbox -->
+            <div id="js-sandbox" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2">
+              <div class="lg:col-span-5 space-y-4">
+                <h4 class="font-display text-xl font-bold text-white">4 Core JSE 1 Engineering Concepts</h4>
+                <div class="space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-right-left text-sky-400 mt-1"></i>
+                    <div><p class="text-sm font-bold text-white">Explicit Type Casting</p><p class="text-xs text-slate-400">Prevent implicit coercion bugs using strict <code class="text-sky-300">Number()</code> and <code class="text-sky-300">Number.isNaN()</code> guards.</p></div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-code-branch text-emerald-400 mt-1"></i>
+                    <div><p class="text-sm font-bold text-white">Deterministic Control Flow</p><p class="text-xs text-slate-400">Structure clean guard clauses, branches, and predictable loops.</p></div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-puzzle-piece text-amber-400 mt-1"></i>
+                    <div><p class="text-sm font-bold text-white">Functional Decomposition</p><p class="text-xs text-slate-400">Isolate reusable parameters and predictable return contracts.</p></div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#0B0F17] border border-slate-800 flex items-start gap-3">
+                    <i class="fa-solid fa-bug text-rose-400 mt-1"></i>
+                    <div><p class="text-sm font-bold text-white">Exception Handling</p><p class="text-xs text-slate-400">Throw descriptive <code class="text-rose-300">TypeError</code> exceptions and catch runtime faults gracefully.</p></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 rounded-2xl bg-[#0B0F17] border border-slate-700/90 overflow-hidden flex flex-col">
+                <div class="px-4 py-2.5 bg-[#161F30] border-b border-slate-800 flex items-center justify-between">
+                  <span class="font-mono text-xs text-sky-300 font-semibold"><i class="fa-solid fa-code mr-1.5"></i>live-sandbox // parseQuota.js</span>
+                  <span class="font-mono text-[11px] text-emerald-400">Interactive JS Runtime</span>
+                </div>
+
+                <pre class="p-4 sm:p-5 font-mono text-xs sm:text-[13px] text-slate-200 overflow-x-auto leading-relaxed"><code><span class="text-sky-400">function</span> <span class="text-amber-300">parseQuota</span>(rawInput) {
+  <span class="text-sky-400">const</span> limit = <span class="text-emerald-300">Number</span>(rawInput);
+  <span class="text-sky-400">if</span> (<span class="text-emerald-300">Number</span>.isNaN(limit)) {
+    <span class="text-rose-400">throw new</span> <span class="text-amber-300">TypeError</span>(<span class="text-emerald-300">"Invalid number"</span>);
+  }
+  <span class="text-sky-400">return</span> limit * <span class="text-purple-300">2</span>;
+}</code></pre>
+
+                <div class="no-print p-4 bg-[#111827] border-t border-slate-800 space-y-3 mt-auto">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs text-slate-400">Presets:</span>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('21')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-xs transition cursor-pointer">"21"</button>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('abc')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-mono text-xs transition cursor-pointer">"abc"</button>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('-5')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-mono text-xs transition cursor-pointer">"-5"</button>
+                    <button type="button" data-cursor-label="TEST" onclick="executeParseQuota('100')" class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-mono text-xs transition cursor-pointer">"100"</button>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <div class="flex-grow flex items-center bg-[#0B0F17] border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs">
+                      <span class="text-slate-400 mr-1.5">parseQuota("</span>
+                      <input id="quota-custom-input" type="text" value="21" aria-label="Custom rawInput value" class="w-full bg-transparent text-sky-300 focus:outline-none" />
+                      <span class="text-slate-400 ml-1">")</span>
+                    </div>
+                    <button type="button" data-cursor-label="EXECUTE" onclick="executeParseQuota(document.getElementById('quota-custom-input').value)" class="chakra-btn-primary px-5 py-2.5 rounded-xl text-slate-950 font-mono font-bold text-xs cursor-pointer shrink-0">
+                      <i class="fa-solid fa-bolt mr-1"></i> Execute Jutsu
+                    </button>
+                  </div>
+
+                  <div id="quota-output" class="px-4 py-3 rounded-xl bg-[#0B0F17] border border-slate-800 font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-slate-400">// parseQuota("21")</span>
+                    <span class="text-emerald-400 font-bold">⚡ → 42 (number)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- TRACK 02: JAVASCRIPT ESSENTIALS 2 -->
+        <article data-track="jse2" class="track-panel rounded-3xl bg-[#111827] border border-slate-800 overflow-hidden shadow-2xl">
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-[#161F30] to-[#111827] border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">TRACK 02 // SHADOW PROTOTYPES</span>
+                <span class="font-mono text-xs text-slate-400">JS Institute &amp; Cisco Networking Academy</span>
+              </div>
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-white">JavaScript Essentials 2</h3>
+              <p class="text-sm text-slate-300">Classless objects, prototype inheritance, native Set &amp; Map collections, closures, and unit verification workflows.</p>
+            </div>
+            <a href="#certificates" data-cursor-label="CERT" class="no-print inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-semibold shrink-0 transition">
+              <i class="fa-solid fa-certificate"></i>
+              <span>Certified 27 Jun 2026</span>
+            </a>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-lg">PILLAR 01</span><i class="fa-solid fa-cubes text-emerald-400 text-lg"></i></div>
+                <h4 class="font-display text-xl font-bold text-white">Classless Objects</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">Object literals, property descriptors (<code class="text-emerald-300">writable</code>, <code class="text-emerald-300">enumerable</code>, <code class="text-emerald-300">configurable</code>), deep cloning without shared mutation, and key enumeration.</p>
+              </div>
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-emerald-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-lg">PILLAR 02</span><i class="fa-solid fa-sitemap text-emerald-400 text-lg"></i></div>
+                <h4 class="font-display text-xl font-bold text-white">Classes &amp; Class-Based Approach</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">ES6 class declarations, constructors, prototype chain delegation, <code class="text-emerald-300">extends</code> inheritance hierarchies, and encapsulated getters &amp; setters.</p>
+              </div>
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-lg">PILLAR 03</span><i class="fa-solid fa-database text-sky-400 text-lg"></i></div>
+                <h4 class="font-display text-xl font-bold text-white">Built-In Objects</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">High-speed keyed collections using native <code class="text-sky-300">Set</code> and <code class="text-sky-300">Map</code> alongside declarative <code class="text-sky-300">Array</code> transformation pipelines (<code class="text-sky-300">map</code>, <code class="text-sky-300">filter</code>, <code class="text-sky-300">reduce</code>).</p>
+              </div>
+              <div class="module-card tilt-card p-6 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-sky-500/50 transition space-y-3">
+                <div class="tilt-sheen"></div>
+                <div class="flex items-center justify-between"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-3 py-1 rounded-lg">PILLAR 04</span><i class="fa-solid fa-bolt text-sky-400 text-lg"></i></div>
+                <h4 class="font-display text-xl font-bold text-white">Advanced Function Usage</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">Lexical closures, asynchronous callbacks, reference versus deep value equality comparison strategies, and systematic unit testing workflows.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#0B0F17] border border-slate-800 flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs text-emerald-400 font-bold mr-2">JSE 2 COMPETENCIES:</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Deep Cloning</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Getters &amp; Setters</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Prototype Delegation</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Property Enumeration</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Set &amp; Map</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Reference vs Value Equality</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[#161F30] text-slate-200 font-mono text-xs border border-slate-700">Unit Verification</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- TRACK 03: ETHICAL HACKER -->
+        <article data-track="hacker" class="track-panel rounded-3xl bg-[#111827] border border-slate-800 overflow-hidden shadow-2xl">
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-[#1F1219] via-[#161F30] to-[#111827] border-b border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300">TRACK 03 // SHARINGAN RECON &amp; DEFENSE</span>
+                <span class="font-mono text-xs text-slate-400">Cisco Networking Academy • 10 Modules</span>
+              </div>
+              <h3 class="font-cinzel text-2xl sm:text-3xl font-bold text-white">Ethical Hacker</h3>
+              <p class="text-sm text-slate-300">Methodological penetration testing, vulnerability exploitation, and proactive blue-team resilience across 5 operational phases.</p>
+            </div>
+
+            <div class="no-print inline-flex items-center gap-1 p-1.5 rounded-2xl bg-[#0B0F17] border border-slate-800 self-start lg:self-auto shrink-0">
+              <button type="button" data-lens="all" onclick="setSecurityLens('all')" class="sec-lens-btn px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer">All Vectors</button>
+              <button type="button" data-lens="red" onclick="setSecurityLens('red')" class="sec-lens-btn px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer"><i class="fa-solid fa-crosshairs text-rose-400 mr-1"></i>Red Team</button>
+              <button type="button" data-lens="blue" onclick="setSecurityLens('blue')" class="sec-lens-btn px-3 py-1.5 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer"><i class="fa-solid fa-shield-halved text-sky-400 mr-1"></i>Blue Team</button>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 space-y-4">
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3"><span class="font-mono text-xs font-bold text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1 rounded-lg">PHASE 01 // SCOPING</span><h4 class="font-display text-lg font-bold text-white mt-2">Governance &amp; Engagement</h4></div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300"><p><strong class="text-white">•</strong> Introduction to Ethical Hacking &amp; Penetration Testing</p><p><strong class="text-white">•</strong> Planning and Scoping a Penetration Testing Assessment</p></div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">RED TEAM:</strong> Define rules of engagement, target boundaries &amp; legal pentest charters.</p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">BLUE TEAM:</strong> Establish authorization controls, incident escalation &amp; audit governance.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3"><span class="font-mono text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-lg">PHASE 02 // RECON</span><h4 class="font-display text-lg font-bold text-white mt-2">Discovery &amp; Human Vectors</h4></div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300"><p><strong class="text-white">•</strong> Information Gathering and Vulnerability Scanning</p><p><strong class="text-white">•</strong> Social Engineering Attacks</p></div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">RED TEAM:</strong> Active/passive OSINT enumeration, port/service scanning &amp; phishing simulations.</p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">BLUE TEAM:</strong> Minimize external attack surface &amp; enforce anti-phishing security awareness.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3"><span class="font-mono text-xs font-bold text-sky-400 bg-sky-500/10 border border-sky-500/30 px-2.5 py-1 rounded-lg">PHASE 03 // INFRA</span><h4 class="font-display text-lg font-bold text-white mt-2">Network &amp; Edge Exploitation</h4></div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300"><p><strong class="text-white">•</strong> Exploiting Wired and Wireless Networks</p><p><strong class="text-white">•</strong> Cloud, Mobile, and IoT Security</p></div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">RED TEAM:</strong> Assess Wi-Fi handshakes, ARP/VLAN flaws, cloud IAM misconfigs &amp; IoT firmware.</p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">BLUE TEAM:</strong> Segment network VLANs, enforce WPA3/802.1X &amp; harden cloud/IoT endpoints.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3"><span class="font-mono text-xs font-bold text-purple-400 bg-purple-500/10 border border-purple-500/30 px-2.5 py-1 rounded-lg">PHASE 04 // APPS</span><h4 class="font-display text-lg font-bold text-white mt-2">App Exploits &amp; Persistence</h4></div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300"><p><strong class="text-white">•</strong> Exploiting Application-Based Vulnerabilities</p><p><strong class="text-white">•</strong> Performing Post-Exploitation Techniques</p></div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">RED TEAM:</strong> Test OWASP injection/XSS/auth flaws, privilege escalation &amp; lateral movement.</p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">BLUE TEAM:</strong> Strict input sanitization, least-privilege IAM &amp; EDR behavioral anomaly detection.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#0B0F17] border border-slate-800 hover:border-rose-500/40 transition grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div class="lg:col-span-3"><span class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">PHASE 05 // REPORT</span><h4 class="font-display text-lg font-bold text-white mt-2">Remediation &amp; Code Analysis</h4></div>
+              <div class="lg:col-span-4 space-y-1 text-xs sm:text-sm text-slate-300"><p><strong class="text-white">•</strong> Reporting and Communication</p><p><strong class="text-white">•</strong> Tools and Code Analysis</p></div>
+              <div class="lg:col-span-5 space-y-1.5 text-xs">
+                <p class="red-team-note text-rose-300 bg-rose-950/30 border border-rose-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">RED TEAM:</strong> Classify pentest tooling by use case &amp; audit static scripts/exploits.</p>
+                <p class="blue-team-note text-sky-300 bg-sky-950/30 border border-sky-800/40 px-3 py-1.5 rounded-lg"><strong class="font-mono">BLUE TEAM:</strong> Deliver executive vulnerability reports with prioritized CVSS mitigation roadmaps.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. VERIFIED CREDENTIAL SCROLLS (DYNAMICALLY RENDERED FROM certificates/certificates.js) -->
+  <section id="certificates" class="portfolio-main-section py-16 sm:py-24 bg-[#111827]/60 border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-emerald-400">AUTHENTICATED CREDENTIAL SCROLLS // 6 VERIFIED</p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">Verified Certificates Vault</h2>
+          <p class="text-slate-300 text-base">Click any certificate scroll to inspect it in full-screen Sharingan Seal view, or copy its official verification ID.</p>
+        </div>
+
+        <div class="no-print flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="cert-search-input" type="text" oninput="applyCertFilters()" placeholder="Search cert, ID, MIT, EY..." aria-label="Search Verified Certificates" class="w-full sm:w-56 pl-9 pr-3.5 py-2.5 rounded-xl bg-[#0B0F17] border border-slate-700 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 bg-[#0B0F17] p-1.5 rounded-2xl border border-slate-800">
+            <button type="button" data-cert-filter="all" onclick="setCertCategory('all')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold bg-[#1E3A2F] text-emerald-300 border border-[#2D5A47] transition cursor-pointer">All (6)</button>
+            <button type="button" data-cert-filter="js" onclick="setCertCategory('js')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">JavaScript (2)</button>
+            <button type="button" data-cert-filter="ai" onclick="setCertCategory('ai')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">Cyber &amp; AI (4)</button>
+            <button type="button" data-cert-filter="mit" onclick="setCertCategory('mit')" class="cert-filter-btn px-3.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-400 hover:text-white transition cursor-pointer">MIT AOE (2)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cert-empty-state" class="hidden rounded-2xl bg-[#0B0F17] border border-slate-800 p-10 text-center space-y-3 mb-8">
+        <i class="fa-solid fa-scroll text-slate-500 text-3xl"></i>
+        <p class="font-display text-xl font-bold text-white">No matching credential scrolls found</p>
+        <p class="text-sm text-slate-400">Clear your search filter or select "All (6)" to view all verified certificates.</p>
+      </div>
+
+      <!-- Populated dynamically by certificates/certificates.js -->
+      <div id="certificates-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- 5. ACTIVE FIELD DEPLOYMENTS (NATIONAL INTERNSHIP PORTAL) -->
+  <section id="missions" class="portfolio-main-section py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.22em] text-amber-400">FIELD DEPLOYMENT // NATIONAL INTERNSHIP PORTAL</p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white">Putting Skills to Work: Active Internships</h2>
+          <p class="text-slate-300 text-base">Verified applications registered on the National Internship Portal (NEAT), applying networking, ethical hacking, and cloud AI foundations to industry programs.</p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-3">
+          <button type="button" data-cursor-label="COPY" onclick="copyTextToClipboard('sawantshivam1812@gmail.com', 'Email Address Copied')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E3A2F] hover:bg-[#2D5A47] border border-[#2D5A47] text-xs font-mono font-semibold text-emerald-200 transition cursor-pointer">
+            <i class="fa-regular fa-envelope text-emerald-400"></i>
+            <span>sawantshivam1812@gmail.com</span>
+          </button>
+          <button type="button" data-cursor-label="PRINT" onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#161F30] hover:bg-[#1E293B] border border-slate-700 text-xs font-mono font-semibold text-slate-200 transition cursor-pointer">
+            <i class="fa-solid fa-print text-sky-400"></i>
+            <span>Print / Save PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="tilt-card reveal-item rounded-2xl bg-[#111827] border border-slate-800 hover:border-sky-500/50 p-6 sm:p-7 space-y-4 transition">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-300">PRIVATE INTERNSHIP // 01</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Applied</span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">CISCO VIRTUAL INTERNSHIP PROGRAM 2026</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Applying Cisco Networking Academy foundations in cybersecurity defense, network exploitation analysis, and JavaScript automation.</p>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
+            <span>Portal: National Internship Portal</span>
+            <span class="text-slate-200">2026-04-25 13:01:54</span>
+          </div>
+        </div>
+
+        <div class="tilt-card reveal-item rounded-2xl bg-[#111827] border border-slate-800 hover:border-emerald-500/50 p-6 sm:p-7 space-y-4 transition" style="--reveal-delay:120ms">
+          <div class="tilt-sheen"></div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300">PRIVATE INTERNSHIP // 02</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Applied</span>
+          </div>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-white">4-WEEKS INTERNSHIP – SKILLSBUILD FOR COLLEGE ON AI &amp; IBM CLOUD – MAY 2026</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">Deploying LLM prompting, multimodal AI workflows, and cloud data analytics pipelines on IBM Cloud infrastructure.</p>
+          <div class="pt-3 border-t border-slate-800 flex items-center justify-between font-mono text-xs text-slate-400">
+            <span>Portal: National Internship Portal</span>
+            <span class="text-slate-200">2026-04-25 13:26:10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#080B10] border-t border-slate-800/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <span class="font-cinzel font-bold text-white text-sm tracking-wider">SAWANT SHIVAM MAHENDRA</span>
+        <span>•</span>
+        <span class="font-mono chakra-text">Build it. Break it. Defend it.</span>
+      </div>
+      <div class="font-mono text-center sm:text-right">
+        <span>6 Certificates • 20 Modules • Copy Ninja Cyber &amp; Code Architecture</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN SHARINGAN SEAL CERTIFICATE MODAL -->
+  <div id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cert-title" onclick="if (event.target === this) closeCertModal()" class="no-print hidden fixed inset-0 z-[9200] bg-black/85 backdrop-blur-md p-4 sm:p-6 items-center justify-center overflow-y-auto">
+    <div class="w-full max-w-3xl rounded-3xl bg-[#111827] border border-slate-700 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 bg-[#161F30] border-b border-slate-800 flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <p class="font-mono text-[11px] uppercase tracking-wider chakra-text">Sharingan Scroll Verification</p>
+          <h3 id="modal-cert-title" class="font-cinzel text-lg font-bold text-white truncate">Certificate Title</h3>
+          <p id="modal-cert-meta" class="font-mono text-xs text-slate-400 truncate mt-0.5">Metadata</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="modal-copy-id-btn" data-cursor-label="COPY" class="px-3.5 py-2 rounded-xl bg-[#1E3A2F] hover:bg-[#2D5A47] border border-[#2D5A47] text-xs font-mono font-semibold text-emerald-200 transition cursor-pointer">
+            <i class="fa-regular fa-copy mr-1"></i> Copy ID
+          </button>
+          <button type="button" data-cursor-label="CLOSE" onclick="closeCertModal()" aria-label="Close Certificate Modal" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="modal-cert-body" class="p-5 sm:p-8 bg-[#0B0F17]"></div>
+    </div>
+  </div>
+
+  <!-- Modular JavaScript Bundles -->
+  <script src="js/audio.js"></script>
+  <script src="certificates/certificates.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

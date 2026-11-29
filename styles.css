@@ -1,0 +1,212 @@
+/* ==========================================================================
+   css/styles.css
+   Theme Tokens (Chidori Lightning & Mangekyō Sharingan), Layout & Components
+   ========================================================================== */
+
+:root,
+html[data-shinobi-mode="chidori"] {
+  --chakra-primary: #38BDF8;
+  --chakra-secondary: #0284C7;
+  --chakra-glow: rgba(56, 189, 248, 0.32);
+  --chakra-border: rgba(56, 189, 248, 0.45);
+  --chakra-soft: rgba(56, 189, 248, 0.12);
+}
+
+html[data-shinobi-mode="sharingan"] {
+  --chakra-primary: #EF4444;
+  --chakra-secondary: #DC2626;
+  --chakra-glow: rgba(239, 68, 68, 0.36);
+  --chakra-border: rgba(239, 68, 68, 0.52);
+  --chakra-soft: rgba(239, 68, 68, 0.14);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #0B0E14;
+  color: #E2E8F0;
+  overflow-x: hidden;
+}
+
+.font-cinzel { font-family: 'Cinzel', serif; }
+.font-display { font-family: 'Fraunces', serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Konohagakure Metallic Forehead Protector Header Bar */
+.forehead-protector-bar {
+  background: linear-gradient(180deg, rgba(22, 31, 48, 0.94) 0%, rgba(11, 14, 20, 0.96) 100%);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* ANBU Tactical Background Grid */
+.anbu-tactical-grid {
+  background-image:
+    radial-gradient(circle at 18% 20%, var(--chakra-soft), transparent 42%),
+    radial-gradient(circle at 84% 75%, rgba(30, 58, 47, 0.25), transparent 45%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Dynamic Chakra Accent Utilities */
+.chakra-text {
+  color: var(--chakra-primary);
+  transition: color 0.3s ease;
+}
+
+.chakra-border {
+  border-color: var(--chakra-border);
+  transition: border-color 0.3s ease;
+}
+
+.chakra-card-glow {
+  box-shadow: 0 0 36px -10px var(--chakra-glow);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.chakra-btn-primary {
+  background: linear-gradient(135deg, var(--chakra-primary) 0%, var(--chakra-secondary) 100%);
+  box-shadow: 0 8px 24px -6px var(--chakra-glow);
+  transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.2s ease;
+}
+
+.chakra-btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+/* Hide native cursor on fine pointer desktop devices when custom cursor is active */
+@media (pointer: fine) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled a,
+  body.custom-cursor-enabled button,
+  body.custom-cursor-enabled input,
+  body.custom-cursor-enabled [role="button"],
+  body.custom-cursor-enabled .cursor-pointer {
+    cursor: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  #custom-cursor-dot,
+  #custom-cursor-ring,
+  #cursor-trail-canvas {
+    display: none !important;
+  }
+}
+
+/* Dual-Layer Kunai & Sharingan Precision Cursor */
+#custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+#custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+  transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#custom-cursor-ring.cursor-hover {
+  width: 62px;
+  height: 62px;
+}
+
+#cursor-context-tag {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 6px;
+  transform: translateX(-50%) translateY(-4px);
+  opacity: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  background: rgba(11, 14, 20, 0.92);
+  border: 1px solid var(--chakra-border);
+  color: var(--chakra-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#custom-cursor-ring.cursor-hover #cursor-context-tag.has-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Konoha ANBU / Sharingan Iris Boot Intro Overlay */
+#shinobi-boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: radial-gradient(circle at center, #111827 0%, #070A0F 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.42s ease;
+}
+
+#shinobi-boot-overlay.boot-complete {
+  opacity: 0;
+  transform: scale(1.08);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Scroll Progress Chakra Bar */
+#scroll-chakra-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #34D399 0%, var(--chakra-primary) 55%, #EF4444 100%);
+  box-shadow: 0 0 12px var(--chakra-primary);
+  transition: width 0.08s linear;
+}
+
+/* Authentic Certificate Guilloche Wave Background */
+.cert-guilloche-bg {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.08), transparent 46%),
+    repeating-linear-gradient(-28deg, rgba(148, 163, 184, 0.07) 0px, rgba(148, 163, 184, 0.07) 1px, transparent 1px, transparent 9px);
+}
+
+/* Print / PDF Stylesheet */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  section {
+    break-inside: avoid;
+  }
+}
